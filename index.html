@@ -44,46 +44,11 @@
 </header>
 
 <main>
-  <!-- Complete Above-the-Fold 100vh Landing View with Animated Side Mosaic -->
-  <section class="hero-landing">
-    <div class="hero-mosaic" aria-hidden="true">
-      <div class="mosaic-col left">
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/raushan-speaking.jpg" alt=""></div>
-        <div class="m-tile dark">DAN</div>
-        <div class="m-tile"><img src="assets/avatar-1.webp" alt=""></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/workshop-group.jpg" alt=""></div>
-        <div class="m-tile purple">1:1</div>
-        <div class="m-tile"><img src="assets/avatar-2.webp" alt=""></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/iitdelhi.jpg" alt=""></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/avatar-3.webp" alt=""></div>
-        <div class="m-tile"><img src="assets/raushan.jpg" alt=""></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile dark">IRL</div>
-      </div>
-      <div class="mosaic-col right">
-        <div class="m-tile"><img src="assets/avatar-4.webp" alt=""></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile purple">NCR</div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/raushan-panel.jpg" alt=""></div>
-        <div class="m-tile"><img src="assets/dtu.jpg" alt=""></div>
-        <div class="m-tile"><img src="assets/avatar-5.webp" alt=""></div>
-        <div class="m-tile dark">LIVE</div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/amity.jpg" alt=""></div>
-        <div class="m-tile"><img src="assets/event-fusion.jpg" alt=""></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile ghost"></div>
-        <div class="m-tile"><img src="assets/raushan-1.jpg" alt=""></div>
-        <div class="m-tile"><img src="assets/about2.jpg" alt=""></div>
-      </div>
-    </div>
-    <div class="wrap hero-landing-grid">
-      <div class="hero-left">
+  <!-- Complete Above-the-Fold 100vh Landing View with GrowthMentor-style Edge Mosaic -->
+  <section class="hero-landing" id="hero-landing">
+    <div class="hero-mosaic" id="hero-mosaic" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-center-content">
         <span class="eyebrow"><span class="pulse-dot"></span>A Delhi Angel Network Founder Venture</span>
         <h1>1:1 startup mentorship, <span class="serif-italic">online</span> or <span class="serif-italic">in the room.</span></h1>
         <p class="sub">Bring your pitch deck, your numbers, or your toughest bottleneck. Book focused advisory sessions with Raushan Kumar and vetted operators.</p>
@@ -91,43 +56,19 @@
           <a class="btn" href="book.html">Book a meeting →</a>
           <a class="btn out" href="mentors.html">Browse mentors</a>
         </div>
-        <div class="proof-strip" style="align-items:flex-start; margin-top:1.65rem;">
-          <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+        <div class="proof-strip">
+          <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; justify-content:center;">
             <div class="avatar-stack">
               <img src="assets/raushan-speaking.jpg" alt="Raushan Kumar">
-              <span class="av-mini">AR</span>
-              <span class="av-mini dark">MZ</span>
-              <span class="av-mini">KM</span>
-              <span class="av-mini dark">PN</span>
+              <img src="assets/avatar-1.webp" alt="Mentor">
+              <img src="assets/avatar-2.webp" alt="Mentor">
+              <img src="assets/avatar-3.webp" alt="Mentor">
+              <img src="assets/avatar-4.webp" alt="Mentor">
+              <img src="assets/avatar-5.webp" alt="Mentor">
             </div>
-            <span style="font-size:0.88rem; color:var(--ink-soft);">
+            <span style="font-size:0.9rem; color:var(--ink-soft);">
               Led by <strong style="color:var(--black);">Raushan Kumar</strong> (Founder, DAN) · <strong style="color:var(--black);">4.9 / 5</strong> rating
             </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Animated Side Showcase -->
-      <div class="hero-right">
-        <div class="hero-showcase" aria-label="Session format preview">
-          <div class="hs-tabs" role="tablist" aria-label="Meeting format">
-            <button type="button" class="hs-tab active" data-slide="0" role="tab" aria-selected="true">ONLINE · VIDEO</button>
-            <button type="button" class="hs-tab" data-slide="1" role="tab" aria-selected="false">IN-PERSON · DELHI NCR</button>
-          </div>
-          <div class="hs-stage">
-            <div class="hs-slide active">
-              <img src="assets/raushan-speaking.jpg" alt="Raushan Kumar mentoring online and in sessions">
-            </div>
-            <div class="hs-slide">
-              <img src="assets/raushan-panel.jpg" alt="In-person advisory panel in Delhi NCR">
-            </div>
-          </div>
-          <div class="hs-foot">
-            <div>
-              <b id="hs-title">45-Min Online Strategy Call</b>
-              <small id="hs-sub">Deck review, pricing &amp; GTM from anywhere</small>
-            </div>
-            <a class="btn sm" id="hs-cta" href="book.html?mode=online">Select →</a>
           </div>
         </div>
       </div>
@@ -339,42 +280,89 @@
 <script>
   renderMentors({ containerId: 'home-mentors', limit: 4 });
 
-  // Hero Side Showcase auto-cycle + tab control
+  // Full-Edge Side & Bottom Mosaic Builder (slides in AFTER main text)
   (function () {
-    const tabs = document.querySelectorAll('.hs-tab');
-    const slides = document.querySelectorAll('.hs-slide');
-    const titleEl = document.getElementById('hs-title');
-    const subEl = document.getElementById('hs-sub');
-    const ctaEl = document.getElementById('hs-cta');
+    const mosaic = document.getElementById('hero-mosaic');
+    const hero = document.getElementById('hero-landing');
+    if (!mosaic || !hero) return;
 
-    const info = [
-      {
-        title: '45-Min Online Strategy Call',
-        sub: 'Deck review, pricing & GTM from anywhere',
-        href: 'book.html?mode=online'
-      },
-      {
-        title: '60-Min In-Person (IRL) Session',
-        sub: 'Boardroom advisory in Connaught Place / Gurgaon',
-        href: 'book.html?mode=irl'
-      }
+    const photos = [
+      'assets/raushan-speaking.jpg',
+      'assets/avatar-1.webp',
+      'assets/raushan-panel.jpg',
+      'assets/avatar-2.webp',
+      'assets/workshop-group.jpg',
+      'assets/avatar-3.webp',
+      'assets/raushan.jpg',
+      'assets/avatar-4.webp',
+      'assets/iitdelhi.jpg',
+      'assets/avatar-5.webp',
+      'assets/dtu.jpg',
+      'assets/event-fusion.jpg',
+      'assets/amity.jpg',
+      'assets/raushan-1.jpg',
+      'assets/about2.jpg'
     ];
 
-    let idx = 0;
-    function setSlide(i) {
-      idx = i;
-      tabs.forEach((t, k) => {
-        t.classList.toggle('active', k === i);
-        t.setAttribute('aria-selected', String(k === i));
-      });
-      slides.forEach((s, k) => s.classList.toggle('active', k === i));
-      titleEl.textContent = info[i].title;
-      subEl.textContent = info[i].sub;
-      ctaEl.href = info[i].href;
+    function buildMosaic() {
+      const w = hero.clientWidth;
+      const h = hero.clientHeight;
+      const size = 64;
+      const gap = 12;
+      const step = size + gap;
+      const cols = Math.ceil(w / step) + 1;
+      const rows = Math.ceil(h / step) + 1;
+      const offsetX = Math.floor((w - (cols * step - gap)) / 2);
+
+      // Center safe zone where headline, CTAs & proof sit
+      const safeLeft = w * 0.5 - 385;
+      const safeRight = w * 0.5 + 385;
+      const safeTop = h * 0.06;
+      const safeBottom = h * 0.84;
+
+      let html = '';
+      let photoIdx = 0;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + c * step;
+          const y = 16 + r * step;
+          const cx = x + size / 2;
+          const cy = y + size / 2;
+
+          // Skip tiles inside the central content safe zone
+          if (cx > safeLeft && cx < safeRight && cy > safeTop && cy < safeBottom) {
+            continue;
+          }
+
+          // Deterministic checker-like organic scatter for photo tiles
+          const isPhoto = ((r * 7 + c * 11) % 3 === 0) && !(r === 0 && c > 2 && c < cols - 3);
+          const dir = cy >= safeBottom
+            ? 'from-bottom'
+            : (cx < w * 0.5 ? 'from-left' : 'from-right');
+
+          // Delay starts at 0.48s (after main text finishes sliding)
+          const dist = Math.abs(cx - w * 0.5) / (w * 0.5);
+          const delay = (0.48 + (1 - Math.min(1, dist)) * 0.35 + (r % 4) * 0.06).toFixed(2);
+
+          if (isPhoto) {
+            const src = photos[photoIdx % photos.length];
+            photoIdx++;
+            html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt="" loading="lazy"></div>`;
+          } else {
+            html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
+          }
+        }
+      }
+      mosaic.innerHTML = html;
     }
 
-    tabs.forEach(t => t.addEventListener('click', () => setSlide(Number(t.dataset.slide))));
-    setInterval(() => setSlide((idx + 1) % 2), 4500);
+    buildMosaic();
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildMosaic, 150);
+    });
   })();
 
   // Scroll-Synced Sticky Left + Right Showcase
