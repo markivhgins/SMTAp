@@ -22,7 +22,7 @@ const MENTORS = [
     category: 'Growth',
     role: 'Ex-Head of Growth, Payments',
     bio: 'Scaled B2B & consumer payments from 0 to 1.2M active merchants across India.',
-    photo: null,
+    photo: 'assets/avatar-1.webp',
     initials: 'AR',
     dark: false
   },
@@ -32,7 +32,7 @@ const MENTORS = [
     category: 'Product',
     role: 'Founding Product Lead',
     bio: 'First product hire at three seed-stage SaaS companies; focuses on onboarding and retention.',
-    photo: null,
+    photo: 'assets/avatar-2.webp',
     initials: 'MZ',
     dark: false
   },
@@ -42,7 +42,7 @@ const MENTORS = [
     category: 'Fundraising',
     role: 'Seed Investor & Syndicate Partner',
     bio: 'Reviews 40+ decks a week. Helps founders fix unit economics and investor narratives.',
-    photo: null,
+    photo: 'assets/avatar-3.webp',
     initials: 'KM',
     dark: false
   },
@@ -52,7 +52,7 @@ const MENTORS = [
     category: 'Growth',
     role: 'Former COO, Marketplace',
     bio: 'Built the first 25-person operations and GTM teams at two venture-backed startups.',
-    photo: null,
+    photo: 'assets/avatar-4.webp',
     initials: 'PN',
     dark: true
   },
@@ -62,7 +62,7 @@ const MENTORS = [
     category: 'Product',
     role: 'VP Product, D2C',
     bio: 'Led product and conversion at a consumer brand reaching 2M+ customers in Tier 1 & 2 cities.',
-    photo: null,
+    photo: 'assets/avatar-5.webp',
     initials: 'AV',
     dark: false
   },
@@ -72,7 +72,7 @@ const MENTORS = [
     category: 'AI',
     role: 'Founder, Enterprise Workflows',
     bio: 'Building practical automation and vertical software for Indian SMEs and D2C brands.',
-    photo: null,
+    photo: 'assets/raushan-1.jpg',
     initials: 'NG',
     dark: false
   },
@@ -82,7 +82,7 @@ const MENTORS = [
     category: 'AI',
     role: 'Two-time Founder & Angel',
     bio: 'Exited conversational tech startup; mentors technical founders on early enterprise sales.',
-    photo: null,
+    photo: 'assets/raushan.jpg',
     initials: 'RC',
     dark: true
   }
