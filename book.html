@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Meeting – Overlap | Online &amp; In-Person Mentorship</title>
+  <meta name="description" content="Book a 1:1 startup mentorship meeting online or in-person (IRL) in Delhi NCR. A venture by the founder of Delhi Angel Network.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <span>A venture by the founder of <strong>Delhi Angel Network</strong></span>
+  <span>·</span>
+  <span>Online &amp; In-Person (Delhi NCR) advisory slots open</span>
+  <a href="mentors.html">Browse mentors</a>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mk"></span>Overlap</a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="mentors.html">Mentors</a>
+      <a href="book.html" class="active">Book a meeting</a>
+      <a href="programme.html">Programme</a>
+      <a href="about.html">About &amp; FAQ</a>
+    </nav>
+    <div class="nav-acts">
+      <a class="btn sm hide-sm" href="mentors.html">All mentors</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="mentors.html">Mentors</a>
+    <a href="book.html">Book a meeting</a>
+    <a href="programme.html">Programme</a>
+    <a href="about.html">About &amp; FAQ</a>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="pulse-dot"></span>DAN-Style Advisory Scheduler</span>
+      <h1>Book your <span class="serif-italic">1:1 meeting.</span></h1>
+      <p class="sub">Select your mentor, choose Online or In-Person (IRL) in Delhi NCR, and lock your time slot.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap book-layout">
+      <form id="booking-form">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step-badge">01</span>
+            <h3>Choose mentor or track</h3>
+          </div>
+          <div class="field">
+            <label for="mentor-select">Mentor / Advisory Desk</label>
+            <select id="mentor-select" name="mentor"></select>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step-badge">02</span>
+            <h3>Select meeting format</h3>
+          </div>
+          <div class="format-grid">
+            <button type="button" class="format-btn selected" id="btn-online" data-mode="online">
+              <div class="f-top">
+                <b>Online · Video</b>
+                <span class="f-price">₹999</span>
+              </div>
+              <small>45 mins • Google Meet / Zoom link sent on confirmation</small>
+            </button>
+            <button type="button" class="format-btn" id="btn-irl" data-mode="irl">
+              <div class="f-top">
+                <b>In-Person · IRL</b>
+                <span class="f-price">₹4,999</span>
+              </div>
+              <small>60 mins • Delhi NCR Advisory Desk (CP / Gurgaon)</small>
+            </button>
+          </div>
+          <p id="irl-note" style="display:none; margin:0.9rem 0 0; font-size:0.86rem; color:var(--purple); font-weight:600;">
+            → Boardroom address &amp; calendar pass will be emailed immediately. Up to 2 co-founders may join.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step-badge">03</span>
+            <h3>Pick date &amp; time (IST)</h3>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="book-date">Preferred Date</label>
+              <input type="date" id="book-date" name="date" required>
+            </div>
+            <div class="field">
+              <label for="book-city">Timezone</label>
+              <input type="text" id="book-city" value="IST (Asia/Kolkata)" readonly>
+            </div>
+          </div>
+          <div style="margin-top:1rem;">
+            <label style="font-size:0.84rem; font-weight:600; display:block;">Available Slots</label>
+            <div class="slot-grid" id="slot-grid">
+              <button type="button" class="slot-btn selected" data-slot="11:00 AM">11:00 AM</button>
+              <button type="button" class="slot-btn" data-slot="12:30 PM">12:30 PM</button>
+              <button type="button" class="slot-btn" data-slot="03:00 PM">03:00 PM</button>
+              <button type="button" class="slot-btn" data-slot="04:30 PM">04:30 PM</button>
+              <button type="button" class="slot-btn" data-slot="06:00 PM">06:00 PM</button>
+              <button type="button" class="slot-btn" data-slot="07:30 PM">07:30 PM</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="step-badge">04</span>
+            <h3>Founder &amp; startup details</h3>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full Name *</label>
+              <input type="text" id="f-name" required placeholder="e.g. Aarav Sharma">
+            </div>
+            <div class="field">
+              <label for="f-email">Work Email *</label>
+              <input type="email" id="f-email" required placeholder="aarav@startup.in">
+            </div>
+            <div class="field">
+              <label for="f-phone">WhatsApp / Phone *</label>
+              <input type="tel" id="f-phone" required placeholder="+91 98XXXXXXXX">
+            </div>
+            <div class="field">
+              <label for="f-startup">Startup Name *</label>
+              <input type="text" id="f-startup" required placeholder="e.g. FinFlow Labs">
+            </div>
+            <div class="field">
+              <label for="f-stage">Current Stage</label>
+              <select id="f-stage">
+                <option>Idea / Pre-MVP</option>
+                <option>MVP / Early Traction</option>
+                <option>Pre-Seed / Raising</option>
+                <option>Seed / Revenue Stage</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-deck">Pitch Deck or Website URL</label>
+              <input type="url" id="f-deck" placeholder="https://...">
+            </div>
+            <div class="field full">
+              <label for="f-notes">What is the #1 problem you want to solve? *</label>
+              <textarea id="f-notes" rows="3" required placeholder="Share your key question, metrics, or fundraising target so the mentor can prepare."></textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Advisory Pass Summary -->
+      <aside class="summary-card" aria-label="Booking summary">
+        <div class="summary-head">
+          <strong style="font-family:var(--disp); font-size:0.95rem;">ADVISORY PASS</strong>
+          <span class="mono" style="color:#D7C7FF; font-size:0.74rem;" id="sum-badge">ONLINE · VIDEO</span>
+        </div>
+        <div class="summary-body">
+          <div class="summary-row"><span>Mentor</span><strong id="sum-mentor">Raushan Kumar</strong></div>
+          <div class="summary-row"><span>Format</span><strong id="sum-mode">Online (Video Call)</strong></div>
+          <div class="summary-row"><span>Duration</span><strong id="sum-duration">45 mins</strong></div>
+          <div class="summary-row"><span>Date</span><strong id="sum-date">—</strong></div>
+          <div class="summary-row"><span>Time (IST)</span><strong id="sum-slot">11:00 AM</strong></div>
+          <div class="summary-total">
+            <span>Session Fee</span>
+            <b id="sum-price" data-val="999">₹999</b>
+          </div>
+          <p style="font-size:0.82rem; color:var(--ink-soft); margin:0 0 1.2rem;">Includes pre-session brief review &amp; written action summary.</p>
+          <button type="submit" form="booking-form" class="btn" style="width:100%;">Confirm &amp; Lock Slot →</button>
+
+          <div id="confirm-box" class="confirm-box" role="status" aria-live="polite">
+            <strong style="color:var(--purple); display:block; margin-bottom:0.35rem; font-family:var(--mono); font-size:0.82rem;">SLOT LOCKED · CONFIRMED</strong>
+            <p id="confirm-text" style="margin:0; font-size:0.88rem; color:var(--black);"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="index.html"><span class="mk"></span>Overlap</a>
+        <p style="max-width:34ch; margin-top:0.9rem;">1:1 startup mentorship and founder advisory — another venture by the founder of Delhi Angel Network.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <a href="mentors.html">Browse Mentors</a>
+        <a href="book.html?mode=online">Book Online</a>
+        <a href="book.html?mode=irl">Book In-Person (IRL)</a>
+        <a href="programme.html">12-Week Programme</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Overlap</a>
+        <a href="about.html#faq">FAQ</a>
+        <a href="about.html#dan">Delhi Angel Network</a>
+      </div>
+      <div>
+        <h4>Office &amp; Support</h4>
+        <a href="book.html">Delhi NCR Advisory Desk</a>
+        <a href="mailto:hello@overlapmentors.in">hello@overlapmentors.in</a>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2026 Overlap Mentorship. All rights reserved.</span>
+      <span>A Delhi Angel Network Founder Venture</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const mentorSelect = document.getElementById('mentor-select');
+  const btnOnline = document.getElementById('btn-online');
+  const btnIrl = document.getElementById('btn-irl');
+  const irlNote = document.getElementById('irl-note');
+  const dateInput = document.getElementById('book-date');
+  const notesInput = document.getElementById('f-notes');
+  const slotButtons = document.querySelectorAll('.slot-btn');
+  const sumPriceEl = document.getElementById('sum-price');
+
+  const generalOption = {
+    id: 'general-advisory',
+    name: 'General Founder Advisory (Auto-matched)',
+    role: 'DAN Venture Desk'
+  };
+  const allOptions = [...MENTORS, generalOption];
+
+  mentorSelect.innerHTML = allOptions.map(m =>
+    `<option value="${m.id}">${m.name} — ${m.role}</option>`
+  ).join('');
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const yyyy = tomorrow.getFullYear();
+  const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+  const dd = String(tomorrow.getDate()).padStart(2, '0');
+  dateInput.min = `${yyyy}-${mm}-${dd}`;
+  dateInput.value = `${yyyy}-${mm}-${dd}`;
+
+  let selectedMode = params.get('mode') === 'irl' ? 'irl' : 'online';
+  let selectedSlot = '11:00 AM';
+
+  const requestedMentor = params.get('mentor');
+  if (requestedMentor && allOptions.some(m => m.id === requestedMentor)) {
+    mentorSelect.value = requestedMentor;
+  }
+
+  const requestedTopic = params.get('topic');
+  if (requestedTopic) {
+    notesInput.value = requestedTopic;
+  }
+
+  function getSelectedMentor() {
+    return allOptions.find(m => m.id === mentorSelect.value) || allOptions[0];
+  }
+
+  function updateUI() {
+    const mentor = getSelectedMentor();
+    btnOnline.classList.toggle('selected', selectedMode === 'online');
+    btnIrl.classList.toggle('selected', selectedMode === 'irl');
+    irlNote.style.display = selectedMode === 'irl' ? 'block' : 'none';
+
+    document.getElementById('sum-badge').textContent = selectedMode === 'irl' ? 'IRL · DELHI NCR' : 'ONLINE · VIDEO';
+    document.getElementById('sum-mentor').textContent = mentor.name;
+    document.getElementById('sum-mode').textContent = selectedMode === 'irl' ? 'In-Person (IRL • Delhi NCR)' : 'Online (Video Call)';
+    document.getElementById('sum-duration').textContent = selectedMode === 'irl' ? '60 mins' : '45 mins';
+    document.getElementById('sum-date').textContent = dateInput.value || '—';
+    document.getElementById('sum-slot').textContent = selectedSlot;
+
+    const targetPrice = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
+    animatePrice(sumPriceEl, targetPrice);
+  }
+
+  mentorSelect.addEventListener('change', updateUI);
+  dateInput.addEventListener('change', updateUI);
+
+  btnOnline.addEventListener('click', () => { selectedMode = 'online'; updateUI(); });
+  btnIrl.addEventListener('click', () => { selectedMode = 'irl'; updateUI(); });
+
+  slotButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      slotButtons.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSlot = btn.dataset.slot;
+      updateUI();
+    });
+  });
+
+  document.getElementById('booking-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const mentor = getSelectedMentor();
+    const fee = formatINR(selectedMode === 'irl' ? PRICING.irl : PRICING.online);
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const ref = 'OVL-' + Math.floor(100000 + Math.random() * 900000);
+
+    const confirmBox = document.getElementById('confirm-box');
+    const confirmText = document.getElementById('confirm-text');
+    confirmText.innerHTML = `Ref <strong>${ref}</strong>: ${name}, your <strong>${selectedMode === 'irl' ? 'In-Person (IRL)' : 'Online'}</strong> session with <strong>${mentor.name}</strong> on <strong>${dateInput.value} at ${selectedSlot}</strong> (${fee}) is locked. Payment &amp; calendar details have been sent to <strong>${email}</strong>.`;
+    confirmBox.classList.add('show');
+    confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  updateUI();
+})();
+</script>
+</body>
+</html>

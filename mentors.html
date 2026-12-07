@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentors – Overlap | 1:1 Startup Mentorship</title>
+  <meta name="description" content="Browse vetted startup mentors from the Delhi Angel Network ecosystem across Fundraising, Growth, Product, and AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <span>A venture by the founder of <strong>Delhi Angel Network</strong></span>
+  <span>·</span>
+  <span>Online &amp; In-Person (Delhi NCR) advisory slots open</span>
+  <a href="book.html">Book a meeting</a>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mk"></span>Overlap</a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="mentors.html" class="active">Mentors</a>
+      <a href="book.html">Book a meeting</a>
+      <a href="programme.html">Programme</a>
+      <a href="about.html">About &amp; FAQ</a>
+    </nav>
+    <div class="nav-acts">
+      <a class="btn sm hide-sm" href="book.html">Book a meeting</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="mentors.html">Mentors</a>
+    <a href="book.html">Book a meeting</a>
+    <a href="programme.html">Programme</a>
+    <a href="about.html">About &amp; FAQ</a>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="pulse-dot"></span>Vetted Operators &amp; Angels</span>
+      <h1>Meet the <span class="serif-italic">mentor roster.</span></h1>
+      <p class="sub">Filter by the bottleneck you are solving. Choose Online or In-Person (IRL) when you book your slot.</p>
+    </div>
+  </div>
+
+  <section data-reveal>
+    <div class="wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+        <div class="tabs" id="mentor-tabs" role="group" aria-label="Filter mentors by category"></div>
+        <span class="mono" style="color:var(--ink-soft);">ONLINE &amp; IRL AVAILABLE</span>
+      </div>
+      <div class="mentor-grid" id="mentor-directory"></div>
+    </div>
+  </section>
+
+  <section class="purple-block" data-reveal>
+    <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.5rem;">
+      <div>
+        <span class="mono" style="color:#E3D6FF;">AUTO-MATCHED ADVISORY</span>
+        <h2 style="margin-top:0.4rem;">Not sure who to book?</h2>
+        <p style="color:#EAE2FF; margin:0.5rem 0 0; max-width:50ch;">Book a General Founder Advisory meeting and our desk will match you with the right operator or angel for your stage.</p>
+      </div>
+      <a class="btn white" href="book.html?mentor=general-advisory">Book general meeting →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="index.html"><span class="mk"></span>Overlap</a>
+        <p style="max-width:34ch; margin-top:0.9rem;">1:1 startup mentorship and founder advisory — another venture by the founder of Delhi Angel Network.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <a href="mentors.html">Browse Mentors</a>
+        <a href="book.html?mode=online">Book Online</a>
+        <a href="book.html?mode=irl">Book In-Person (IRL)</a>
+        <a href="programme.html">12-Week Programme</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Overlap</a>
+        <a href="about.html#faq">FAQ</a>
+        <a href="about.html#dan">Delhi Angel Network</a>
+      </div>
+      <div>
+        <h4>Office &amp; Support</h4>
+        <a href="book.html">Delhi NCR Advisory Desk</a>
+        <a href="mailto:hello@overlapmentors.in">hello@overlapmentors.in</a>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2026 Overlap Mentorship. All rights reserved.</span>
+      <span>A Delhi Angel Network Founder Venture</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  renderMentors({ containerId: 'mentor-directory', tabsId: 'mentor-tabs' });
+</script>
+</body>
+</html>
