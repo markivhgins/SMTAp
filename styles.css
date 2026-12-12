@@ -805,9 +805,14 @@ header.nav {
 .how-card img,
 .how-card video {
   width: 100%;
-  height: 360px;
+  height: 380px;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 20%;
+}
+
+.how-card.portrait img {
+  height: 460px;
+  object-position: 50% 18%;
 }
 
 .step-list {
@@ -1013,7 +1018,19 @@ section.purple-block h3 {
   width: 100%;
   height: 360px;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 22%;
+}
+
+.media-frame.portrait {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.media-frame.portrait img {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 15%;
 }
 
 .media-caption {
@@ -1160,9 +1177,9 @@ section.purple-block h3 {
 
 .gallery-card img {
   width: 100%;
-  height: 240px;
+  height: 250px;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 22%;
 }
 
 .gallery-card p {
@@ -1611,7 +1628,16 @@ footer .mk::after {
   .how-card video,
   .media-frame img,
   .media-frame video {
-    height: 220px;
+    height: 240px;
+  }
+  .how-card.portrait img {
+    height: 340px;
+    object-position: 50% 15%;
+  }
+  .media-frame.portrait img {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-position: 50% 15%;
   }
   .gallery-card img {
     height: 200px;
