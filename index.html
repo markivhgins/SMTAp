@@ -280,11 +280,12 @@
 <script>
   renderMentors({ containerId: 'home-mentors', limit: 4 });
 
-  // Full-Edge Side & Bottom Mosaic Builder (slides in AFTER main text)
+  // Full-Edge Side & Bottom Mosaic Builder (collision-free + non-repetitive)
   (function () {
     const mosaic = document.getElementById('hero-mosaic');
     const hero = document.getElementById('hero-landing');
-    if (!mosaic || !hero) return;
+    const content = hero ? hero.querySelector('.hero-center-content') : null;
+    if (!mosaic || !hero || !content) return;
 
     const photos = [
       'assets/raushan-speaking.jpg',
@@ -307,61 +308,75 @@
     let lastWidth = 0;
 
     function buildMosaic() {
+      const heroRect = hero.getBoundingClientRect();
+      const contentRect = content.getBoundingClientRect();
       const w = hero.clientWidth;
       const h = hero.clientHeight;
       const isMobile = w < 780;
-      const isTablet = w >= 780 && w < 1100;
 
-      const size = isMobile ? 46 : 64;
-      const gap = isMobile ? 8 : 12;
+      const size = isMobile ? 48 : 64;
+      const gap = isMobile ? 10 : 12;
       const step = size + gap;
       const cols = Math.ceil(w / step) + 1;
       const rows = Math.ceil(h / step) + 1;
       const offsetX = Math.floor((w - (cols * step - gap)) / 2);
 
-      // Center safe zone where headline, CTAs & proof sit
-      const halfSafe = isMobile ? (w * 0.5 - 12) : (isTablet ? 295 : 385);
-      const safeLeft = w * 0.5 - halfSafe;
-      const safeRight = w * 0.5 + halfSafe;
-      const safeTop = isMobile ? 64 : h * 0.06;
-      const safeBottom = isMobile ? h - 108 : h * 0.84;
+      // Exact bounding box of centered hero content relative to hero + breathing room
+      const padX = isMobile ? 16 : 36;
+      const padTop = isMobile ? 20 : 28;
+      const padBottom = isMobile ? 22 : 34;
+      const safeLeft = (contentRect.left - heroRect.left) - padX;
+      const safeRight = (contentRect.right - heroRect.left) + padX;
+      const safeTop = (contentRect.top - heroRect.top) - padTop;
+      const safeBottom = (contentRect.bottom - heroRect.top) + padBottom;
 
       let html = '';
       let photoIdx = 0;
+      const photoMap = new Set();
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = offsetX + c * step;
-          const y = (isMobile ? 10 : 16) + r * step;
-          const cx = x + size / 2;
-          const cy = y + size / 2;
+          const y = (isMobile ? 12 : 16) + r * step;
 
-          // Skip tiles inside the central content safe zone
-          if (cx > safeLeft && cx < safeRight && cy > safeTop && cy < safeBottom) {
+          // Skip any tile that intersects the content safe zone
+          const overlapsX = (x + size) > safeLeft && x < safeRight;
+          const overlapsY = (y + size) > safeTop && y < safeBottom;
+          if (overlapsX && overlapsY) {
             continue;
           }
 
-          // On mobile, keep top & bottom rows crisp and balanced
-          const isPhoto = isMobile
-            ? ((r + c) % 2 === 0)
-            : (((r * 7 + c * 11) % 3 === 0) && !(r === 0 && c > 2 && c < cols - 3));
-
-          let dir;
-          if (isMobile) {
-            dir = cy <= safeTop ? (cx < w * 0.5 ? 'from-left' : 'from-right') : 'from-bottom';
-          } else {
-            dir = cy >= safeBottom
-              ? 'from-bottom'
-              : (cx < w * 0.5 ? 'from-left' : 'from-right');
+          // On mobile, skip top row completely if there isn't enough room above content
+          if (isMobile && y < safeTop && (y + size) > safeTop - 4) {
+            continue;
           }
 
-          // Delay starts at 0.45s (after main text finishes sliding)
+          // Sparse, non-adjacent photo placement (never two photos touching)
+          const hasNeighborPhoto =
+            photoMap.has(`${r - 1},${c}`) ||
+            photoMap.has(`${r},${c - 1}`) ||
+            photoMap.has(`${r - 1},${c - 1}`);
+
+          const wantsPhoto = isMobile
+            ? ((r * 3 + c * 5) % 4 === 0)
+            : ((r * 5 + c * 7) % 4 === 0);
+
+          const isPhoto = wantsPhoto && !hasNeighborPhoto && photoIdx < photos.length;
+          if (isPhoto) {
+            photoMap.add(`${r},${c}`);
+          }
+
+          const cx = x + size / 2;
+          const cy = y + size / 2;
+          const dir = cy >= safeBottom
+            ? 'from-bottom'
+            : (cx < w * 0.5 ? 'from-left' : 'from-right');
+
           const dist = Math.abs(cx - w * 0.5) / (w * 0.5);
           const delay = (0.45 + (1 - Math.min(1, dist)) * 0.3 + (r % 4) * 0.05).toFixed(2);
 
           if (isPhoto) {
-            const src = photos[photoIdx % photos.length];
-            photoIdx++;
+            const src = photos[photoIdx++];
             html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt="" loading="lazy"></div>`;
           } else {
             html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
@@ -372,12 +387,17 @@
       lastWidth = w;
     }
 
-    buildMosaic();
+    // Build after fonts/layout settle so contentRect is exact
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(buildMosaic);
+    } else {
+      buildMosaic();
+    }
+
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        // Avoid re-triggering entrance animation on mobile vertical address-bar scroll
         if (Math.abs(hero.clientWidth - lastWidth) > 20) {
           buildMosaic();
         }
