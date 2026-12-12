@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#5B21E6">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
@@ -230,7 +230,12 @@
         </div>
         <div class="hd" aria-hidden="true"><div class="knob">↔</div></div>
         <div class="hint" id="hint">DRAG SLIDER</div>
-        <input type="range" min="8" max="92" value="50" aria-label="Compare pitch deck before and after session">
+        <input type="range" min="0" max="100" value="50" aria-label="Compare pitch deck before and after session">
+      </div>
+      <div class="cmp-tabs" role="group" aria-label="Deck comparison view presets">
+        <button type="button" class="cmp-tab" data-cmp="100">Before · 18 Slides</button>
+        <button type="button" class="cmp-tab is-active" data-cmp="50">50 / 50 Split</button>
+        <button type="button" class="cmp-tab" data-cmp="0">After · 9 Slides</button>
       </div>
     </div>
   </section>
@@ -681,9 +686,25 @@
 
     // 7. Draggable Deck Teardown Slider
     var cm = $('#cmp'), ci = $('#cmp input'), hint = $('#hint');
+    var cmpTabs = $$('.cmp-tab');
     if (cm && ci) {
-      function up() { cm.style.setProperty('--p', ci.value + '%'); }
+      function up() {
+        var v = Number(ci.value);
+        cm.style.setProperty('--p', v + '%');
+        cm.classList.toggle('at-edge', v <= 2 || v >= 98);
+        cmpTabs.forEach(function (btn) {
+          var target = Number(btn.getAttribute('data-cmp'));
+          btn.classList.toggle('is-active', Math.abs(v - target) <= 4);
+        });
+      }
       ci.addEventListener('input', up);
+      cmpTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ci.value = btn.getAttribute('data-cmp');
+          if (hint) hint.classList.add('gone');
+          up();
+        });
+      });
       up();
       if (hint) {
         ['input', 'pointerdown'].forEach(function (ev) {

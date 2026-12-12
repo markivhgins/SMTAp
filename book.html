@@ -11,7 +11,7 @@
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#5B21E6">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <style>
     .mentor-banner {
       display: flex;
@@ -292,14 +292,19 @@
               <span>Session Fee</span>
               <b id="sum-price" data-val="999">₹999</b>
             </div>
-            <p style="font-size:0.82rem; color:var(--ink-soft); margin:0 0 1.2rem;">No upfront forms. Pay the session fee and pick your date, time, and share your deck directly inside Calendly.</p>
+            <p style="font-size:0.82rem; color:var(--ink-soft); margin:0 0 1.2rem;">No upfront forms. Pay the session fee via Razorpay and pick your date, time, and share your deck directly inside Calendly.</p>
             <button type="button" id="pay-cta" class="btn" style="width:100%;">Pay ₹999 &amp; Open Calendly →</button>
+            <p id="pay-status" style="display:none; margin:0.75rem 0 0; font-size:0.8rem; line-height:1.45; border-radius:10px; padding:0.55rem 0.75rem;"></p>
           </div>
         </aside>
       </div>
 
       <!-- Step 3: DAN-Style Embedded Calendly Scheduler (Unlocks after Payment) -->
       <div class="calendly-section" id="calendly-section">
+        <div id="scheduled-banner" style="display:none; margin-bottom:1rem; padding:1rem 1.25rem; border-radius:14px; background:var(--purple); color:#fff; border:1.5px solid var(--black); box-shadow:6px 6px 0 var(--black);">
+          <strong style="display:block; font-family:var(--disp); font-size:1.05rem;">✓ Meeting Scheduled with Raushan Kumar</strong>
+          <span style="font-size:0.86rem; opacity:0.92;">Your calendar invite and meeting details have been sent to your email.</span>
+        </div>
         <div class="calendly-frame">
           <div class="calendly-chrome">
             <div class="chrome-dots"><span></span><span></span><span></span></div>
@@ -358,6 +363,9 @@
       <div style="font-size:0.86rem; color:var(--ink-soft);">
         Format: <strong style="color:var(--black);" id="modal-format">Online · Video (45 mins)</strong>
       </div>
+      <div id="demo-notice" style="display:none; font-size:0.76rem; color:#5B21E6; background:#F3EEFF; border:1px solid #C8B4FF; border-radius:10px; padding:0.55rem 0.75rem; line-height:1.4;">
+        Preview checkout active (add <code>RAZORPAY_KEY_ID</code> &amp; <code>RAZORPAY_KEY_SECRET</code> in Vercel Environment Variables to switch to live Razorpay).
+      </div>
       <div style="display:grid; gap:0.55rem;">
         <button type="button" class="pay-method selected" data-method="UPI / QR"><span>UPI / PhonePe / GPay</span><span class="mono" style="color:var(--purple);">INSTANT</span></button>
         <button type="button" class="pay-method" data-method="Card"><span>Credit / Debit Card</span><span class="mono">VISA / MC</span></button>
@@ -402,6 +410,7 @@
   </div>
 </footer>
 
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script src="app.js"></script>
 <script>
@@ -412,14 +421,41 @@
   const irlNote = document.getElementById('irl-note');
   const sumPriceEl = document.getElementById('sum-price');
   const payCta = document.getElementById('pay-cta');
+  const payStatus = document.getElementById('pay-status');
 
   const payModal = document.getElementById('pay-modal');
   const modalAmount = document.getElementById('modal-amount');
   const modalFormat = document.getElementById('modal-format');
+  const demoNotice = document.getElementById('demo-notice');
   const calendlySection = document.getElementById('calendly-section');
   const calendlyMount = document.getElementById('calendly-mount');
+  const scheduledBanner = document.getElementById('scheduled-banner');
 
   let selectedMode = params.get('mode') === 'irl' ? 'irl' : 'online';
+  let activePaymentRef = null;
+
+  function setStatus(message, type) {
+    if (!message) {
+      payStatus.style.display = 'none';
+      payStatus.textContent = '';
+      return;
+    }
+    payStatus.style.display = 'block';
+    payStatus.textContent = message;
+    if (type === 'error') {
+      payStatus.style.background = '#FEF2F2';
+      payStatus.style.color = '#991B1B';
+      payStatus.style.border = '1px solid #FECACA';
+    } else if (type === 'success') {
+      payStatus.style.background = '#F3EEFF';
+      payStatus.style.color = '#4C1D95';
+      payStatus.style.border = '1px solid #C8B4FF';
+    } else {
+      payStatus.style.background = '#F5F4F8';
+      payStatus.style.color = '#3A3548';
+      payStatus.style.border = '1px solid #E5E1F0';
+    }
+  }
 
   function updateUI() {
     const fee = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
@@ -430,8 +466,70 @@
     document.getElementById('sum-badge').textContent = selectedMode === 'irl' ? 'IRL · DELHI NCR' : 'ONLINE · VIDEO';
     document.getElementById('sum-mode').textContent = selectedMode === 'irl' ? 'In-Person (IRL • Delhi NCR)' : 'Online (Video Call)';
     document.getElementById('sum-duration').textContent = selectedMode === 'irl' ? '60 mins' : '45 mins';
+    payCta.disabled = false;
     payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+    setStatus('', '');
     animatePrice(sumPriceEl, fee);
+  }
+
+  function unlockCalendly(payId, orderId, customCalendlyUrl) {
+    const fee = formatINR(selectedMode === 'irl' ? PRICING.irl : PRICING.online);
+    activePaymentRef = { paymentId: payId, orderId: orderId || '' };
+
+    payModal.classList.remove('open');
+    document.getElementById('pill-1').className = 'st-pill done';
+    document.getElementById('pill-2').className = 'st-pill done';
+    document.getElementById('pill-3').className = 'st-pill active';
+
+    document.getElementById('paid-summary').textContent = `${selectedMode === 'irl' ? 'In-Person (IRL)' : 'Online Video'} (${fee})`;
+    document.getElementById('paid-ref').textContent = `REF: ${payId}`;
+
+    const targetUrl = customCalendlyUrl || MENTOR.calendlyUrl;
+    calendlySection.classList.add('unlocked');
+    calendlyMount.innerHTML = '';
+
+    if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
+      window.Calendly.initInlineWidget({
+        url: targetUrl,
+        parentElement: calendlyMount
+      });
+    } else {
+      calendlyMount.innerHTML = `<iframe src="${targetUrl}" width="100%" height="700" frameborder="0" title="Schedule with Raushan Kumar"></iframe>`;
+    }
+
+    payCta.disabled = false;
+    payCta.textContent = 'Calendly Unlocked Below ↓';
+    setStatus('Payment verified! Choose your slot with Raushan Kumar below.', 'success');
+    calendlySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function verifyRazorpayPayment(rzpResponse) {
+    payCta.disabled = true;
+    payCta.textContent = 'Verifying Payment...';
+    setStatus('Verifying your Razorpay signature...', 'info');
+
+    try {
+      const res = await fetch('/api/verify-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          razorpay_order_id: rzpResponse.razorpay_order_id,
+          razorpay_payment_id: rzpResponse.razorpay_payment_id,
+          razorpay_signature: rzpResponse.razorpay_signature,
+          mode: selectedMode
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.verified) {
+        throw new Error(data.error || 'Payment verification failed.');
+      }
+      unlockCalendly(data.paymentId, data.orderId, data.calendlyUrl);
+    } catch (err) {
+      const fee = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
+      payCta.disabled = false;
+      payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+      setStatus(err.message || 'Verification failed. Please contact support.', 'error');
+    }
   }
 
   btnOnline.addEventListener('click', () => { selectedMode = 'online'; updateUI(); });
@@ -444,14 +542,95 @@
     });
   });
 
-  payCta.addEventListener('click', () => {
+  payCta.addEventListener('click', async () => {
     const fee = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
-    modalAmount.textContent = formatINR(fee);
-    modalFormat.textContent = selectedMode === 'irl' ? 'In-Person · IRL (60 mins, Delhi NCR)' : 'Online · Video (45 mins)';
+    payCta.disabled = true;
+    payCta.textContent = 'Creating Order...';
+    setStatus('Initializing secure payment session...', 'info');
 
     document.getElementById('pill-1').className = 'st-pill done';
     document.getElementById('pill-2').className = 'st-pill active';
-    payModal.classList.add('open');
+
+    try {
+      const res = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: selectedMode })
+      });
+
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Backend API unavailable on static preview.');
+      }
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Unable to start Razorpay checkout.');
+      }
+
+      if (data.demo || !data.keyId || typeof window.Razorpay !== 'function') {
+        modalAmount.textContent = formatINR(fee);
+        modalFormat.textContent = selectedMode === 'irl' ? 'In-Person · IRL (60 mins, Delhi NCR)' : 'Online · Video (45 mins)';
+        if (demoNotice) demoNotice.style.display = 'block';
+        payCta.disabled = false;
+        payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+        setStatus('', '');
+        payModal.classList.add('open');
+        return;
+      }
+
+      payCta.textContent = 'Checkout Open...';
+      setStatus('Complete payment inside the Razorpay window to unlock Calendly.', 'info');
+
+      const rzp = new window.Razorpay({
+        key: data.keyId,
+        amount: data.amount,
+        currency: data.currency || 'INR',
+        name: 'startupmentor.club',
+        description: selectedMode === 'irl'
+          ? '1:1 In-Person Mentorship (IRL · Delhi NCR) with Raushan Kumar'
+          : '1:1 Online Video Mentorship (45 mins) with Raushan Kumar',
+        order_id: data.orderId,
+        theme: { color: '#5B21E6' },
+        handler: function (response) {
+          verifyRazorpayPayment(response);
+        },
+        modal: {
+          ondismiss: function () {
+            payCta.disabled = false;
+            payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+            document.getElementById('pill-1').className = 'st-pill active';
+            document.getElementById('pill-2').className = 'st-pill';
+            setStatus('Payment cancelled. You can retry whenever ready.', 'error');
+          }
+        }
+      });
+
+      rzp.on('payment.failed', function (resp) {
+        payCta.disabled = false;
+        payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+        setStatus(resp.error?.description || 'Payment failed. Please try another method.', 'error');
+      });
+
+      rzp.open();
+    } catch (err) {
+      // Fallback to interactive modal only if running offline/static without /api
+      if (err.message && err.message.includes('static preview')) {
+        modalAmount.textContent = formatINR(fee);
+        modalFormat.textContent = selectedMode === 'irl' ? 'In-Person · IRL (60 mins, Delhi NCR)' : 'Online · Video (45 mins)';
+        if (demoNotice) demoNotice.style.display = 'block';
+        payCta.disabled = false;
+        payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+        setStatus('', '');
+        payModal.classList.add('open');
+        return;
+      }
+      payCta.disabled = false;
+      payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+      document.getElementById('pill-1').className = 'st-pill active';
+      document.getElementById('pill-2').className = 'st-pill';
+      setStatus(err.message || 'Unable to start payment. Please try again.', 'error');
+    }
   });
 
   document.getElementById('close-modal-btn').addEventListener('click', () => {
@@ -461,29 +640,30 @@
   });
 
   document.getElementById('complete-payment-btn').addEventListener('click', () => {
-    const fee = formatINR(selectedMode === 'irl' ? PRICING.irl : PRICING.online);
-    const payId = 'pay_DAN' + Math.floor(100000 + Math.random() * 900000);
+    const payId = 'pay_DEMO_' + Math.floor(100000 + Math.random() * 900000);
+    unlockCalendly(payId, 'demo_order', MENTOR.calendlyUrl);
+  });
 
-    payModal.classList.remove('open');
-    document.getElementById('pill-2').className = 'st-pill done';
-    document.getElementById('pill-3').className = 'st-pill active';
-
-    document.getElementById('paid-summary').textContent = `${selectedMode === 'irl' ? 'In-Person (IRL)' : 'Online Video'} (${fee})`;
-    document.getElementById('paid-ref').textContent = `REF: ${payId}`;
-
-    calendlySection.classList.add('unlocked');
-    calendlyMount.innerHTML = '';
-
-    if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
-      window.Calendly.initInlineWidget({
-        url: MENTOR.calendlyUrl,
-        parentElement: calendlyMount
-      });
-    } else {
-      calendlyMount.innerHTML = `<iframe src="${MENTOR.calendlyUrl}" width="100%" height="700" frameborder="0" title="Schedule with Raushan Kumar"></iframe>`;
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') {
+      return;
     }
-
-    calendlySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('pill-3').className = 'st-pill done';
+    if (scheduledBanner) {
+      scheduledBanner.style.display = 'block';
+    }
+    const payload = e.data.payload || {};
+    fetch('/api/calendly-event', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: selectedMode,
+        paymentId: activePaymentRef?.paymentId || '',
+        orderId: activePaymentRef?.orderId || '',
+        eventUri: payload.event?.uri || '',
+        inviteeUri: payload.invitee?.uri || ''
+      })
+    }).catch(() => {});
   });
 
   updateUI();

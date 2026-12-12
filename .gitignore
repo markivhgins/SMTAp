@@ -4,3 +4,8 @@ WhatsApp Video*
 Thumbs.db
 frontend.zip
 startupmentor.club*
+.env
+.env.local
+.env.*.local
+node_modules/
+.vercel/

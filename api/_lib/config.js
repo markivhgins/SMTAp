@@ -1,0 +1,68 @@
+const PRICING_INR = {
+  online: 999,
+  irl: 4999
+};
+
+const CALENDLY_URL =
+  'https://calendly.com/delhiangelnetwork/meeting-with-mr-raushan-kumar-by-delhi-angel-network?hide_event_type_details=1&hide_gdpr_banner=1';
+
+function sendJson(res, status, payload) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.end(JSON.stringify(payload));
+}
+
+async function readJsonBody(req) {
+  if (req.body && typeof req.body === 'object') {
+    return req.body;
+  }
+  if (typeof req.body === 'string' && req.body.trim()) {
+    return JSON.parse(req.body);
+  }
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 1024 * 64) {
+        reject(new Error('Request body too large'));
+      }
+    });
+    req.on('end', () => {
+      if (!raw.trim()) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch (err) {
+        reject(new Error('Invalid JSON payload'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+async function notifyBookingWebhook(eventType, data) {
+  const url = process.env.BOOKING_WEBHOOK_URL;
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'startupmentor.club',
+        event: eventType,
+        timestamp: new Date().toISOString(),
+        ...data
+      })
+    });
+  } catch (err) {
+    console.error('Booking webhook notification failed:', err.message);
+  }
+}
+
+module.exports = {
+  PRICING_INR,
+  CALENDLY_URL,
+  sendJson,
+  readJsonBody,
+  notifyBookingWebhook
+};

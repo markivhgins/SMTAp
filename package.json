@@ -1,0 +1,9 @@
+{
+  "name": "startupmentor-club",
+  "version": "1.0.0",
+  "private": true,
+  "description": "startupmentor.club — 1:1 Startup Mentorship with Raushan Kumar (A Delhi Angel Network Founder Venture)",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
