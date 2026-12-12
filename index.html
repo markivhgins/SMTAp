@@ -2,20 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>startupmentor.club – 1:1 Startup Mentorship | A Delhi Angel Network Founder Venture</title>
   <meta name="description" content="Get a vetted startup mentor from the Delhi Angel Network ecosystem. Book 1:1 sessions online or in-person (IRL) in Delhi NCR.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#5B21E6">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="sprog" aria-hidden="true"></div>
 
 <div class="top-bar">
-  <span>A venture by the founder of <strong>Delhi Angel Network</strong></span>
-  <span>·</span>
-  <span>Online &amp; In-Person (Delhi NCR) advisory slots open</span>
+  <span>Founder venture of <strong>Delhi Angel Network</strong></span>
+  <span class="hide-mob">·</span>
+  <span class="hide-mob">Online &amp; In-Person (Delhi NCR) advisory slots open</span>
   <a href="book.html">Book a meeting</a>
 </div>
 
@@ -24,7 +27,7 @@
     <a class="logo" href="index.html"><span class="mk"></span>startupmentor.club</a>
     <nav class="links" aria-label="Main">
       <a href="index.html" class="active">Home</a>
-      <a href="mentors.html">Mentors</a>
+      <a href="mentors.html">The Mentor</a>
       <a href="book.html">Book a meeting</a>
       <a href="programme.html">Programme</a>
       <a href="about.html">About &amp; FAQ</a>
@@ -36,7 +39,7 @@
   </div>
   <div id="mobile-menu" class="mobile-menu">
     <a href="index.html">Home</a>
-    <a href="mentors.html">Mentors</a>
+    <a href="mentors.html">The Mentor</a>
     <a href="book.html">Book a meeting</a>
     <a href="programme.html">Programme</a>
     <a href="about.html">About &amp; FAQ</a>
@@ -47,24 +50,25 @@
   <!-- Complete Above-the-Fold 100vh Landing View with GrowthMentor-style Edge Mosaic -->
   <section class="hero-landing" id="hero-landing">
     <div class="hero-mosaic" id="hero-mosaic" aria-hidden="true"></div>
+    <div class="mobile-mosaic-band" id="mosaic-top" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-center-content">
         <span class="eyebrow"><span class="pulse-dot"></span>A Delhi Angel Network Founder Venture</span>
         <h1>1:1 startup mentorship, <span class="serif-italic">online</span> or <span class="serif-italic">in the room.</span></h1>
-        <p class="sub">Bring your pitch deck, your numbers, or your toughest bottleneck. Book focused advisory sessions with Raushan Kumar and vetted operators.</p>
+        <p class="sub">Bring your pitch deck, your numbers, or your toughest bottleneck. Book 1:1 advisory sessions directly with Raushan Kumar, founder of Delhi Angel Network.</p>
         <div class="hero-cta">
           <a class="btn" href="book.html">Book a meeting →</a>
-          <a class="btn out" href="mentors.html">Browse mentors</a>
+          <a class="btn out" href="mentors.html">Meet Raushan</a>
         </div>
         <div class="proof-strip">
           <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; justify-content:center;">
             <div class="avatar-stack">
-              <img src="assets/raushan-speaking.jpg" alt="Raushan Kumar">
-              <img src="assets/avatar-1.webp" alt="Mentor">
-              <img src="assets/avatar-2.webp" alt="Mentor">
-              <img src="assets/avatar-3.webp" alt="Mentor">
-              <img src="assets/avatar-4.webp" alt="Mentor">
-              <img src="assets/avatar-5.webp" alt="Mentor">
+              <img src="assets/raushan-1.jpg" alt="Raushan Kumar">
+              <img src="assets/founder-1.jpg" alt="Startup Founder">
+              <img src="assets/founder-2.jpg" alt="Startup Founder">
+              <img src="assets/founder-3.jpg" alt="Founders">
+              <img src="assets/founder-4.jpg" alt="Angel Investor">
+              <img src="assets/raushan-panel.jpg" alt="Pitch Panel">
             </div>
             <span style="font-size:0.9rem; color:var(--ink-soft);">
               Led by <strong style="color:var(--black);">Raushan Kumar</strong> (Founder, DAN) · <strong style="color:var(--black);">4.9 / 5</strong> rating
@@ -73,6 +77,7 @@
         </div>
       </div>
     </div>
+    <div class="mobile-mosaic-band" id="mosaic-bottom" aria-hidden="true"></div>
   </section>
 
   <!-- Kinetic Marquee -->
@@ -100,6 +105,35 @@
       <span>•</span>
     </div>
   </div>
+
+  <!-- Scroll-Scrubbed Statement + Portrait Card -->
+  <section class="stmt" id="statement">
+    <div class="wrap sg2">
+      <p>Most founders do not need more advice. They need <em class="serif-italic">one sharp conversation</em> with someone who has funded startups.</p>
+      <figure class="pcard" id="pcard">
+        <img src="assets/raushan-1.jpg" alt="Raushan Kumar, founder of Delhi Angel Network" loading="lazy">
+        <figcaption>
+          <b>Raushan Kumar</b>
+          <span>Founder, Delhi Angel Network</span>
+          <em><i></i>Advisory slots open</em>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Interactive Situation Picker -->
+  <section id="situation" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono" style="color:var(--purple); font-weight:700;">WHERE ARE YOU STUCK?</span>
+        <h2 style="margin-top:0.45rem;">Pick your situation. <span class="serif-italic">See the session.</span></h2>
+      </div>
+      <div class="pick">
+        <div class="pks" id="pks" role="tablist" aria-label="Advisory tracks"></div>
+        <div class="ppanel" id="ppanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- Scroll-Synced Sticky Left + Right Showcase (GrowthMentor style) -->
   <section id="how-it-works">
@@ -134,7 +168,7 @@
             </div>
           </div>
           <div class="how-card" data-how-card="1">
-            <img src="assets/raushan-speaking.jpg" alt="Raushan Kumar speaking at a startup session">
+            <img src="assets/raushan-1.jpg" alt="Raushan Kumar, Founder of Delhi Angel Network">
             <div class="media-caption">
               <strong>Raushan Kumar</strong>
               <span class="mono">Founder, Delhi Angel Network</span>
@@ -148,6 +182,55 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Draggable Before & After Deck Teardown Slider -->
+  <section class="tinted" id="deck-teardown" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono" style="color:var(--purple); font-weight:700;">WHAT CHANGES IN ONE SESSION</span>
+        <h2 style="margin-top:0.45rem;">Drag to compare <span class="serif-italic">your deck before &amp; after.</span></h2>
+      </div>
+      <div class="cmp" id="cmp">
+        <div class="ly after">
+          <span class="tg r">AFTER RAUSHAN’S REVIEW · 9 SLIDES</span>
+          <div class="sl2">
+            <div class="sl-l">
+              <small>PROBLEM → PROOF → ASK</small>
+              <div class="bg2">One clear wedge. <em>Defensible unit economics.</em></div>
+              <div class="ln pu" style="width:82%"></div>
+              <div class="ln" style="width:64%"></div>
+            </div>
+            <div class="ask">
+              <small class="mono" style="color:var(--purple)">SEED ASK · TRANCHE READY</small>
+              <b>₹1.5 Cr @ ₹12 Cr</b>
+              <div class="meter"><i></i></div>
+              <span class="pill2">DAN Syndicate Fit</span>
+            </div>
+          </div>
+          <div class="ft"><span>STARTUPMENTOR.CLUB</span><span>INVESTOR-READY IN 45–60 MIN</span></div>
+        </div>
+        <div class="ly before">
+          <span class="tg">BEFORE · 18 CROWDED SLIDES</span>
+          <div class="crowd">
+            <div class="hd2">TAM: ₹45,000 Cr · 14 Competitors · 6-Year Projections · Zero Unit Economics</div>
+            <div class="cl">
+              <div class="bx"><i></i><i></i><i></i></div>
+              <div class="bx"><i></i><i></i><i></i></div>
+              <div class="bx"><i></i><i></i><i></i></div>
+              <div class="bx"><i></i><i></i><i></i></div>
+            </div>
+            <div class="mini2">
+              <span style="height:28%"></span><span style="height:55%"></span><span style="height:40%"></span><span style="height:85%"></span><span style="height:62%"></span>
+            </div>
+          </div>
+          <div class="ft"><span>GENERIC DECK</span><span>30-SECOND INVESTOR DROP-OFF</span></div>
+        </div>
+        <div class="hd" aria-hidden="true"><div class="knob">↔</div></div>
+        <div class="hint" id="hint">DRAG SLIDER</div>
+        <input type="range" min="8" max="92" value="50" aria-label="Compare pitch deck before and after session">
       </div>
     </div>
   </section>
@@ -180,17 +263,17 @@
     </div>
   </section>
 
-  <!-- Featured Mentors -->
+  <!-- Advisory Focus Areas (No upfront pricing) -->
   <section data-reveal>
     <div class="wrap">
       <div class="sec-head split">
         <div>
-          <span class="mono" style="color:var(--purple); font-weight:700;">MENTOR ROSTER</span>
-          <h2 style="margin-top:0.4rem;">Operators &amp; angels <span class="serif-italic">on call.</span></h2>
+          <span class="mono" style="color:var(--purple); font-weight:700;">ADVISORY TRACKS</span>
+          <h2 style="margin-top:0.4rem;">What you work on <span class="serif-italic">with Raushan.</span></h2>
         </div>
-        <a class="btn out sm" href="mentors.html">Browse all mentors →</a>
+        <a class="btn out sm" href="mentors.html">About Raushan Kumar →</a>
       </div>
-      <div class="mentor-grid" id="home-mentors"></div>
+      <div class="mentor-grid" id="home-focus-areas"></div>
     </div>
   </section>
 
@@ -252,7 +335,7 @@
       </div>
       <div>
         <h4>Platform</h4>
-        <a href="mentors.html">Browse Mentors</a>
+        <a href="mentors.html">The Mentor</a>
         <a href="book.html?mode=online">Book Online</a>
         <a href="book.html?mode=irl">Book In-Person (IRL)</a>
         <a href="programme.html">12-Week Programme</a>
@@ -276,93 +359,68 @@
   </div>
 </footer>
 
+<div class="sbar" id="sbar">
+  <span>1:1 with Raushan Kumar · Online or IRL</span>
+  <a class="btn sm white" href="book.html">Book a meeting →</a>
+</div>
+
 <script src="app.js"></script>
 <script>
-  renderMentors({ containerId: 'home-mentors', limit: 4 });
+  renderFocusAreas('home-focus-areas');
 
-  // Full-Edge Side & Bottom Mosaic Builder (collision-free + non-repetitive)
+  // Full-Edge Side & Bottom Mosaic Builder
   (function () {
     const mosaic = document.getElementById('hero-mosaic');
+    const mosaicTop = document.getElementById('mosaic-top');
+    const mosaicBottom = document.getElementById('mosaic-bottom');
     const hero = document.getElementById('hero-landing');
-    const content = hero ? hero.querySelector('.hero-center-content') : null;
-    if (!mosaic || !hero || !content) return;
+    if (!mosaic || !hero) return;
 
     const photos = [
+      'assets/raushan-1.jpg',
+      'assets/founder-1.jpg',
       'assets/raushan-speaking.jpg',
-      'assets/avatar-1.webp',
+      'assets/founder-2.jpg',
       'assets/raushan-panel.jpg',
-      'assets/avatar-2.webp',
+      'assets/founder-3.jpg',
       'assets/workshop-group.jpg',
-      'assets/avatar-3.webp',
-      'assets/raushan.jpg',
-      'assets/avatar-4.webp',
+      'assets/founder-4.jpg',
       'assets/iitdelhi.jpg',
-      'assets/avatar-5.webp',
       'assets/dtu.jpg',
       'assets/event-fusion.jpg',
       'assets/amity.jpg',
-      'assets/raushan-1.jpg',
-      'assets/about2.jpg'
+      'assets/about2.jpg',
+      'assets/raushan.jpg'
     ];
 
     let lastWidth = 0;
 
+    function buildMobileRibbon(container, direction, startOffset, delayBase) {
+      if (!container) return;
+      const accents = ['1:1', 'DAN', 'IRL', 'NCR'];
+      let rowHtml = '';
+      for (let i = 0; i < 8; i++) {
+        const src = photos[(startOffset + i) % photos.length];
+        const delay = (delayBase + i * 0.04).toFixed(2);
+        rowHtml += `<div class="m-tile photo" style="animation: heroCenterIn 0.5s var(--ease) ${delay}s both"><img src="${src}" alt=""></div>`;
+        if (i % 2 === 1) {
+          const acc = accents[(i + startOffset) % accents.length];
+          const cls = i % 4 === 1 ? 'accent-purple' : 'accent-dark';
+          rowHtml += `<div class="m-tile ${cls}" style="animation: heroCenterIn 0.5s var(--ease) ${delay}s both">${acc}</div>`;
+        }
+      }
+      // Duplicate track seamlessly for continuous infinite drift
+      container.innerHTML = `<div class="mm-track ${direction}">${rowHtml}${rowHtml}</div>`;
+    }
+
     function buildMosaic() {
-      const heroRect = hero.getBoundingClientRect();
-      const contentRect = content.getBoundingClientRect();
       const w = hero.clientWidth;
       const h = hero.clientHeight;
       const isMobile = w < 780;
 
       if (isMobile) {
-        // Mobile: 2 clean top rows + 2 clean bottom rows sliding in from left & right after text
-        const size = 46;
-        const gap = 10;
-        const step = size + gap;
-        const cols = Math.floor((w - 16) / step);
-        const offsetX = Math.floor((w - (cols * step - gap)) / 2);
-        const topStartY = 10;
-        const bottomStartY = Math.max(Math.ceil(contentRect.bottom - heroRect.top) + 18, h - (2 * step) - 10);
-
-        let html = '';
-        let photoIdx = 0;
-        const mid = cols / 2;
-
-        // 2 Top rows
-        for (let r = 0; r < 2; r++) {
-          const y = topStartY + r * step;
-          for (let c = 0; c < cols; c++) {
-            const x = offsetX + c * step;
-            const dir = c < mid ? 'from-left' : 'from-right';
-            const delay = (0.42 + Math.abs(c - mid) * 0.05 + r * 0.07).toFixed(2);
-            const isPhoto = (r + c) % 2 === 0 || (r === 1 && c === Math.floor(mid));
-            if (isPhoto) {
-              const src = photos[photoIdx++ % photos.length];
-              html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
-            } else {
-              html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
-            }
-          }
-        }
-
-        // 2 Bottom rows
-        for (let r = 0; r < 2; r++) {
-          const y = bottomStartY + r * step;
-          for (let c = 0; c < cols; c++) {
-            const x = offsetX + c * step;
-            const dir = c < mid ? 'from-left' : 'from-right';
-            const delay = (0.54 + Math.abs(c - mid) * 0.05 + r * 0.07).toFixed(2);
-            const isPhoto = (r + c) % 2 === 1;
-            if (isPhoto) {
-              const src = photos[photoIdx++ % photos.length];
-              html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
-            } else {
-              html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
-            }
-          }
-        }
-
-        mosaic.innerHTML = html;
+        buildMobileRibbon(mosaicTop, 'drift-left', 0, 0.35);
+        buildMobileRibbon(mosaicBottom, 'drift-right', 6, 0.45);
         lastWidth = w;
         return;
       }
@@ -427,6 +485,268 @@
         }
       }, 150);
     });
+  })();
+
+  <!-- Desktop Creative Animations, Situation Picker & Deck Slider -->
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var fine = matchMedia('(pointer:fine)').matches;
+
+    // 1. Scroll Progress Bar + Sticky Bottom CTA Bar
+    var sprog = $('.sprog'), sbar = $('#sbar');
+    if (sprog || sbar) {
+      addEventListener('scroll', function () {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        if (sprog) sprog.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+        if (sbar) sbar.classList.toggle('show', scrollY > 520 && scrollY < max - 220);
+      }, { passive: true });
+    }
+
+    // 2. Interactive Situation Picker
+    var D = [
+      {
+        t: 'FUNDRAISING',
+        h: 'Seed Rounds & Angel Syndicates',
+        d: 'Structure your round, valuation, and cap table before pitching Delhi Angel Network or early-stage syndicates.',
+        b: ['Current cap table & runway', 'Target raise & valuation', 'Existing investor feedback'],
+        l: ['Clean round structure', 'Realistic valuation band', 'Syndicate-ready narrative']
+      },
+      {
+        t: 'PITCH & DECK',
+        h: 'Narrative & Deck Teardown',
+        d: 'Cut fluff, sharpen your problem-solution arc, and fix the financial slides investors scrutinize in the first 60 seconds.',
+        b: ['Your current pitch deck', 'Key traction & cohort numbers', 'Where investors drop off'],
+        l: ['Tighter 9–10 slide flow', 'Clear ask & use of funds', 'Answers to hard Q&A']
+      },
+      {
+        t: 'GTM & GROWTH',
+        h: 'First 100 Customers & Pricing',
+        d: 'Pressure-test your acquisition channels, B2B/D2C unit economics, and early revenue experiments.',
+        b: ['Current CAC & payback', 'Pricing page or offer', 'Last 10 sales conversations'],
+        l: ['Focused 2-week GTM test', 'Defensible pricing tier', 'Clear ICP definition']
+      },
+      {
+        t: 'PRODUCT & AI',
+        h: 'MVP Scope & Execution',
+        d: 'Decide what to ship first, what to cut from your roadmap, and how to validate willingness to pay.',
+        b: ['Your current roadmap', 'What users do today', 'The decision you are stuck on'],
+        l: ['A cut, focused roadmap', 'Willingness-to-pay test', 'Clear next shipping milestone']
+      }
+    ];
+    var pks = $('#pks'), pp = $('#ppanel'), curIdx = 0, tm;
+    if (pks && pp) {
+      D.forEach(function (x, i) {
+        var b = document.createElement('button');
+        b.className = 'pk';
+        b.setAttribute('role', 'tab');
+        b.innerHTML = '<span class="mono">' + x.t + '</span><h3>' + x.h + '</h3><i></i>';
+        b.onclick = function () { stopAuto(); go(i); };
+        pks.appendChild(b);
+      });
+      function go(i) {
+        curIdx = i;
+        var x = D[i];
+        $$('.pk').forEach(function (b, j) {
+          b.setAttribute('aria-selected', j === i);
+          if (j === i) {
+            var bar = b.querySelector('i');
+            bar.style.animation = 'none';
+            b.offsetWidth;
+            bar.style.animation = '';
+          }
+        });
+        pp.innerHTML = '<div class="pin"><span class="mono" style="color:#BFA8FF">' + x.t + '</span><h3>' + x.h + '</h3><p>' + x.d + '</p><div class="pcols"><div><h4>BRING</h4><ul>' + x.b.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div><div><h4>LEAVE WITH</h4><ul>' + x.l.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div></div><a class="btn white" href="book.html?topic=' + encodeURIComponent(x.h) + '">Book this session →</a></div>';
+      }
+      function stopAuto() { clearInterval(tm); pks.classList.add('paused'); }
+      go(0);
+      if (!rm) tm = setInterval(function () { go((curIdx + 1) % D.length); }, 7000);
+      pks.addEventListener('pointerenter', stopAuto);
+    }
+
+    // 3. Split-Text Hero Headline
+    var h1 = $('.hero-center-content h1');
+    if (h1 && !rm) {
+      var n = 0;
+      (function sp(el) {
+        Array.prototype.slice.call(el.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var f = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function (t) {
+              if (!t) return;
+              if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(' ')); return; }
+              var w = document.createElement('span');
+              w.className = 'wd';
+              var iEl = document.createElement('i');
+              iEl.textContent = t;
+              iEl.style.setProperty('--i', n++);
+              w.appendChild(iEl);
+              f.appendChild(w);
+            });
+            c.replaceWith(f);
+          } else if (c.nodeType === 1) {
+            sp(c);
+          }
+        });
+      })(h1);
+    }
+
+    // 4. Desktop Spotlight, Mosaic Parallax, Magnetic Buttons & Cursor Ring
+    var hero = $('#hero-landing');
+    if (hero && fine && !rm) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5) * 2);
+        hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5) * 2);
+      });
+    }
+
+    if (fine && !rm) {
+      $$('.hero-cta .btn, .purple-block .btn').forEach(function (b) {
+        b.classList.add('mag');
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.16) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.24) + 'px)';
+        });
+        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      });
+
+      var cur = document.createElement('div');
+      cur.className = 'cur';
+      cur.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cur);
+      var tx = 0, ty = 0, cx = 0, cy = 0;
+      addEventListener('pointermove', function (e) {
+        tx = e.clientX;
+        ty = e.clientY;
+        cur.classList.add('on');
+        cur.classList.toggle('big', !!e.target.closest('a,button,summary,.cmp,.pk'));
+      });
+      document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
+      (function loop() {
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    // 5. Scroll-Reactive Marquee
+    var mt = $('.marquee-track'), lastY = scrollY, vel = 0;
+    if (mt && !rm && mt.getAnimations) {
+      var an = mt.getAnimations()[0];
+      (function tick() {
+        vel += (Math.abs(scrollY - lastY) - vel) * 0.12;
+        lastY = scrollY;
+        if (an) an.playbackRate = 1 + Math.min(vel * 0.5, 6);
+        requestAnimationFrame(tick);
+      })();
+    }
+
+    // 6. Scroll-Scrubbed Statement & Straightening Portrait Card
+    var spEl = $('.stmt p');
+    if (spEl) {
+      var out = [];
+      Array.prototype.slice.call(spEl.childNodes).forEach(function (c) {
+        var isEm = c.nodeType === 1;
+        (c.textContent || '').split(/\s+/).filter(Boolean).forEach(function (w) {
+          out.push('<span class="w' + (isEm ? ' pp' : '') + '">' + w + '</span> ');
+        });
+      });
+      spEl.innerHTML = out.join('');
+      var words = $$('.w', spEl);
+      function scrub() {
+        var r = spEl.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (innerHeight * 0.8 - r.top) / (r.height + innerHeight * 0.35)));
+        words.forEach(function (w, i) { w.classList.toggle('lit', rm || i < p * words.length * 1.08); });
+      }
+      addEventListener('scroll', scrub, { passive: true });
+      scrub();
+    }
+
+    var pc = document.getElementById('pcard');
+    if (pc && !rm) {
+      function pcs() {
+        var r = pc.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+        pc.style.setProperty('--r', (4 - p * 7) + 'deg');
+        pc.style.setProperty('--ty', ((0.5 - p) * 44) + 'px');
+      }
+      addEventListener('scroll', pcs, { passive: true });
+      pcs();
+    }
+
+    // 7. Draggable Deck Teardown Slider
+    var cm = $('#cmp'), ci = $('#cmp input'), hint = $('#hint');
+    if (cm && ci) {
+      function up() { cm.style.setProperty('--p', ci.value + '%'); }
+      ci.addEventListener('input', up);
+      up();
+      if (hint) {
+        ['input', 'pointerdown'].forEach(function (ev) {
+          ci.addEventListener(ev, function () { hint.classList.add('gone'); }, { once: true });
+        });
+      }
+      if (!rm) {
+        var cio = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return;
+          cio.disconnect();
+          var s = performance.now();
+          (function anim(now) {
+            var t = Math.min((now - s) / 2000, 1);
+            ci.value = 50 + Math.sin(t * Math.PI * 2) * 26 * (1 - t);
+            up();
+            if (t < 1) requestAnimationFrame(anim);
+            else { ci.value = 50; up(); }
+          })(s);
+        }, { threshold: 0.55 });
+        cio.observe(cm);
+      }
+    }
+
+    // 8. 3D Tilt on Gallery & Review Cards
+    if (fine && !rm) {
+      $$('.rev-card, .gallery-card').forEach(function (c) {
+        c.classList.add('tilt');
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect();
+          c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 6) + 'deg');
+          c.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - 0.5) * 6) + 'deg');
+        });
+        c.addEventListener('pointerleave', function () {
+          c.style.setProperty('--ry', '0deg');
+          c.style.setProperty('--rx', '0deg');
+        });
+      });
+    }
+
+    // 9. Desktop Section Rail
+    var secs = $$('main section').filter(function (s) { return $('.mono', s) && $('h2', s); });
+    if (secs.length) {
+      var rail = document.createElement('nav');
+      rail.className = 'rail';
+      rail.setAttribute('aria-label', 'Page sections');
+      secs.forEach(function (s, i) {
+        if (!s.id) s.id = 'sec' + i;
+        var a = document.createElement('a');
+        a.href = '#' + s.id;
+        a.innerHTML = '<span>' + $('.mono', s).textContent.trim().toLowerCase() + '</span>';
+        a.setAttribute('aria-label', $('.mono', s).textContent.trim());
+        rail.appendChild(a);
+      });
+      document.body.appendChild(rail);
+      var ro = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            $$('a', rail).forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+          }
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      secs.forEach(function (s) { ro.observe(s); });
+    }
   })();
 
   // Scroll-Synced Sticky Left + Right Showcase

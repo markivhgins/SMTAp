@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mentors – startupmentor.club | 1:1 Startup Mentorship</title>
-  <meta name="description" content="Browse vetted startup mentors from the Delhi Angel Network ecosystem across Fundraising, Growth, Product, and AI.">
+  <title>Raushan Kumar – Your Mentor | startupmentor.club</title>
+  <meta name="description" content="Meet Raushan Kumar, Founder of Delhi Angel Network and Mentor at Startup India. Book a 1:1 online or in-person advisory session.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#5B21E6">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <div class="top-bar">
-  <span>A venture by the founder of <strong>Delhi Angel Network</strong></span>
-  <span>·</span>
-  <span>Online &amp; In-Person (Delhi NCR) advisory slots open</span>
+  <span>Founder venture of <strong>Delhi Angel Network</strong></span>
+  <span class="hide-mob">·</span>
+  <span class="hide-mob">Online &amp; In-Person (Delhi NCR) 1:1 sessions open</span>
   <a href="book.html">Book a meeting</a>
 </div>
 
@@ -24,7 +26,7 @@
     <a class="logo" href="index.html"><span class="mk"></span>startupmentor.club</a>
     <nav class="links" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="mentors.html" class="active">Mentors</a>
+      <a href="mentors.html" class="active">The Mentor</a>
       <a href="book.html">Book a meeting</a>
       <a href="programme.html">Programme</a>
       <a href="about.html">About &amp; FAQ</a>
@@ -36,7 +38,7 @@
   </div>
   <div id="mobile-menu" class="mobile-menu">
     <a href="index.html">Home</a>
-    <a href="mentors.html">Mentors</a>
+    <a href="mentors.html">The Mentor</a>
     <a href="book.html">Book a meeting</a>
     <a href="programme.html">Programme</a>
     <a href="about.html">About &amp; FAQ</a>
@@ -46,30 +48,81 @@
 <main>
   <div class="page-hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="pulse-dot"></span>Vetted Operators &amp; Angels</span>
-      <h1>Meet the <span class="serif-italic">mentor roster.</span></h1>
-      <p class="sub">Filter by the bottleneck you are solving. Choose Online or In-Person (IRL) when you book your slot.</p>
+      <span class="eyebrow"><span class="pulse-dot"></span>Founder, Delhi Angel Network · Mentor @ Startup India</span>
+      <h1>Meet <span class="serif-italic">Raushan Kumar.</span></h1>
+      <p class="sub">One mentor, zero guesswork. Work 1:1 with the founder of Delhi Angel Network on fundraising, pitch decks, pricing, and early-stage execution.</p>
     </div>
   </div>
 
+  <!-- Mentor Profile Split -->
   <section data-reveal>
     <div class="wrap">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
-        <div class="tabs" id="mentor-tabs" role="group" aria-label="Filter mentors by category"></div>
-        <span class="mono" style="color:var(--ink-soft);">ONLINE &amp; IRL AVAILABLE</span>
+      <div class="showcase-row">
+        <div class="media-frame">
+          <img src="assets/raushan-1.jpg" alt="Raushan Kumar, Founder of Delhi Angel Network">
+          <div class="media-caption">
+            <strong>Raushan Kumar</strong>
+            <span class="mono">1,500+ Founders Guided</span>
+          </div>
+        </div>
+        <div>
+          <span class="mono" style="color:var(--purple); font-weight:700;">YOUR 1:1 MENTOR</span>
+          <h2 style="margin-top:0.45rem;">Direct access to the <span class="serif-italic">DAN ecosystem.</span></h2>
+          <p class="sub" style="font-size:0.98rem;">As the founder of Delhi Angel Network (DAN) and an active mentor with Startup India, Raushan Kumar has guided 1,500+ founders across 3,500+ sessions — from pre-revenue idea validation to angel syndicate rounds.</p>
+          <p class="sub" style="font-size:0.98rem;">Every session is 1:1. You can book a focused Online video call from anywhere, or meet In-Person (IRL) at the Delhi NCR advisory desk.</p>
+          <div style="margin-top:1.6rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+            <a class="btn" href="book.html">Book a 1:1 meeting →</a>
+            <a class="btn out" href="book.html?mode=irl">Book IRL (Delhi NCR)</a>
+          </div>
+        </div>
       </div>
-      <div class="mentor-grid" id="mentor-directory"></div>
+    </div>
+  </section>
+
+  <!-- 4 Advisory Tracks -->
+  <section class="tinted" data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono" style="color:var(--purple); font-weight:700;">WHAT WE WORK ON</span>
+        <h2 style="margin-top:0.4rem;">Four core advisory tracks.</h2>
+        <p class="sub">Pick a focus area below or bring your own agenda when booking.</p>
+      </div>
+      <div class="mentor-grid" id="mentor-focus-grid"></div>
+    </div>
+  </section>
+
+  <!-- Real Track Record Gallery -->
+  <section data-reveal>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="mono" style="color:var(--purple); font-weight:700;">ON THE GROUND</span>
+        <h2 style="margin-top:0.4rem;">Panels, workshops &amp; <span class="serif-italic">live rooms.</span></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <img src="assets/raushan-panel.jpg" alt="Raushan Kumar on startup pitch panel">
+          <p><strong>Pitch Evaluations</strong>Evaluating early-stage founders for angel readiness and syndicate fit.</p>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/workshop-group.jpg" alt="Fundraising workshop in Delhi NCR">
+          <p><strong>Founder Workshops</strong>Breaking down how to raise funds, structure equity, and close first angels.</p>
+        </div>
+        <div class="gallery-card">
+          <img src="assets/event-fusion.jpg" alt="Startup Fusion Gurugram">
+          <p><strong>Ecosystem Summits</strong>Mentoring founders alongside Startup India &amp; NASSCOM Innovation Hub.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="purple-block" data-reveal>
     <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.5rem;">
       <div>
-        <span class="mono" style="color:#E3D6FF;">AUTO-MATCHED ADVISORY</span>
-        <h2 style="margin-top:0.4rem;">Not sure who to book?</h2>
-        <p style="color:#EAE2FF; margin:0.5rem 0 0; max-width:50ch;">Book a General Founder Advisory meeting and our desk will match you with the right operator or angel for your stage.</p>
+        <span class="mono" style="color:#E3D6FF;">DAN BOOKING FLOW</span>
+        <h2 style="margin-top:0.4rem;">Ready to sit down with Raushan?</h2>
+        <p style="color:#EAE2FF; margin:0.5rem 0 0; max-width:50ch;">Choose Online or In-Person (Delhi NCR), complete payment, and pick your slot on Calendly.</p>
       </div>
-      <a class="btn white" href="book.html?mentor=general-advisory">Book general meeting →</a>
+      <a class="btn white" href="book.html">Book a meeting →</a>
     </div>
   </section>
 </main>
@@ -83,7 +136,7 @@
       </div>
       <div>
         <h4>Platform</h4>
-        <a href="mentors.html">Browse Mentors</a>
+        <a href="mentors.html">The Mentor</a>
         <a href="book.html?mode=online">Book Online</a>
         <a href="book.html?mode=irl">Book In-Person (IRL)</a>
         <a href="programme.html">12-Week Programme</a>
@@ -109,7 +162,7 @@
 
 <script src="app.js"></script>
 <script>
-  renderMentors({ containerId: 'mentor-directory', tabsId: 'mentor-tabs' });
+  renderFocusAreas('mentor-focus-grid');
 </script>
 </body>
 </html>

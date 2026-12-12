@@ -3,20 +3,199 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book a Meeting – startupmentor.club | Online &amp; In-Person Mentorship</title>
-  <meta name="description" content="Book a 1:1 startup mentorship meeting online or in-person (IRL) in Delhi NCR. A venture by the founder of Delhi Angel Network.">
+  <title>Book a Meeting with Raushan Kumar | startupmentor.club</title>
+  <meta name="description" content="Book and pay for an Online (₹999) or In-Person IRL (₹4,999) 1:1 mentorship session with Raushan Kumar, then schedule your slot via Calendly.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#5B21E6">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .mentor-banner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--purple-soft);
+      border: 1.5px solid var(--black);
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .mentor-banner img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--purple);
+      flex-shrink: 0;
+    }
+    .step-tracker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+    .st-pill {
+      font: 600 0.76rem var(--mono);
+      padding: 0.42rem 0.85rem;
+      border-radius: 99px;
+      border: 1px solid var(--rule);
+      background: var(--white);
+      color: var(--ink-soft);
+    }
+    .st-pill.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: var(--white);
+    }
+    .st-pill.done {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+    .expect-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .expect-card {
+      background: var(--white);
+      border: 1.5px solid var(--black);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .expect-card span {
+      font: 700 0.76rem var(--mono);
+      color: var(--purple);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .expect-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 0.3rem;
+    }
+    .expect-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    /* DAN-style Calendly Frame */
+    .calendly-section {
+      display: none;
+      margin-top: 2.5rem;
+    }
+    .calendly-section.unlocked {
+      display: block;
+      animation: heroCenterIn 0.45s var(--ease) both;
+    }
+    .calendly-frame {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 var(--purple);
+      overflow: hidden;
+    }
+    .calendly-chrome {
+      background: var(--black);
+      color: var(--white);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .chrome-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+    }
+    .verified-strip {
+      background: var(--purple-soft);
+      border-bottom: 1.5px solid var(--black);
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+    /* Payment Modal (Razorpay-style DAN checkout) */
+    .pay-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 16, 21, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+    .pay-modal-backdrop.open {
+      display: grid;
+    }
+    .pay-modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0 var(--purple);
+      overflow: hidden;
+      animation: heroCenterIn 0.28s var(--ease) both;
+    }
+    .pay-modal-head {
+      background: var(--purple);
+      color: var(--white);
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pay-modal-body {
+      padding: 1.4rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .pay-method {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--white);
+      font: 500 0.92rem var(--body);
+    }
+    .pay-method.selected {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+    @media (max-width: 900px) {
+      .expect-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .expect-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
 <div class="top-bar">
-  <span>A venture by the founder of <strong>Delhi Angel Network</strong></span>
-  <span>·</span>
-  <span>Online &amp; In-Person (Delhi NCR) advisory slots open</span>
-  <a href="mentors.html">Browse mentors</a>
+  <span>Founder venture of <strong>Delhi Angel Network</strong></span>
+  <span class="hide-mob">·</span>
+  <span class="hide-mob">1:1 Advisory with Raushan Kumar</span>
+  <a href="mentors.html">The Mentor</a>
 </div>
 
 <header class="nav">
@@ -24,19 +203,19 @@
     <a class="logo" href="index.html"><span class="mk"></span>startupmentor.club</a>
     <nav class="links" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="mentors.html">Mentors</a>
+      <a href="mentors.html">The Mentor</a>
       <a href="book.html" class="active">Book a meeting</a>
       <a href="programme.html">Programme</a>
       <a href="about.html">About &amp; FAQ</a>
     </nav>
     <div class="nav-acts">
-      <a class="btn sm hide-sm" href="mentors.html">All mentors</a>
+      <a class="btn sm hide-sm" href="mentors.html">Meet Raushan</a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
     </div>
   </div>
   <div id="mobile-menu" class="mobile-menu">
     <a href="index.html">Home</a>
-    <a href="mentors.html">Mentors</a>
+    <a href="mentors.html">The Mentor</a>
     <a href="book.html">Book a meeting</a>
     <a href="programme.html">Programme</a>
     <a href="about.html">About &amp; FAQ</a>
@@ -46,151 +225,149 @@
 <main>
   <div class="page-hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="pulse-dot"></span>DAN-Style Advisory Scheduler</span>
-      <h1>Book your <span class="serif-italic">1:1 meeting.</span></h1>
-      <p class="sub">Select your mentor, choose Online or In-Person (IRL) in Delhi NCR, and lock your time slot.</p>
+      <span class="eyebrow"><span class="pulse-dot"></span>Delhi Angel Network Booking Workflow</span>
+      <h1>Book a meeting with <span class="serif-italic">Raushan Kumar.</span></h1>
+      <p class="sub">Select Online or In-Person (IRL), complete your session fee, and Raushan’s live Calendly scheduler opens immediately.</p>
+      <div class="step-tracker" aria-label="Booking progress">
+        <span class="st-pill active" id="pill-1">01 / SELECT FORMAT</span>
+        <span class="st-pill" id="pill-2">02 / PAY FEE</span>
+        <span class="st-pill" id="pill-3">03 / CALENDLY SLOT</span>
+      </div>
     </div>
   </div>
 
   <section>
-    <div class="wrap book-layout">
-      <form id="booking-form">
-        <div class="panel">
-          <div class="panel-head">
-            <span class="step-badge">01</span>
-            <h3>Choose mentor or track</h3>
+    <div class="wrap">
+      <div class="book-layout" id="booking-desk">
+        <div>
+          <!-- Sole Mentor Banner -->
+          <div class="mentor-banner">
+            <img src="assets/raushan-1.jpg" alt="Raushan Kumar">
+            <div>
+              <strong style="font-family:var(--disp); font-size:1.05rem; display:block;">Raushan Kumar</strong>
+              <span style="font-size:0.85rem; color:var(--ink-soft);">Founder, Delhi Angel Network · Mentor @ Startup India</span>
+            </div>
           </div>
-          <div class="field">
-            <label for="mentor-select">Mentor / Advisory Desk</label>
-            <select id="mentor-select" name="mentor"></select>
+
+          <!-- Step 1: Format Only (No extra form fields — Calendly handles details) -->
+          <div class="panel">
+            <div class="panel-head">
+              <span class="step-badge">01</span>
+              <h3>Select meeting format</h3>
+            </div>
+            <div class="format-grid">
+              <button type="button" class="format-btn selected" id="btn-online" data-mode="online">
+                <div class="f-top">
+                  <b>Online · Video</b>
+                  <span class="f-price">₹999</span>
+                </div>
+                <small>45 mins • Google Meet / Zoom link via Calendly</small>
+              </button>
+              <button type="button" class="format-btn" id="btn-irl" data-mode="irl">
+                <div class="f-top">
+                  <b>In-Person · IRL</b>
+                  <span class="f-price">₹4,999</span>
+                </div>
+                <small>60 mins • Delhi NCR Advisory Desk (CP / Gurgaon)</small>
+              </button>
+            </div>
+            <p id="irl-note" style="display:none; margin:0.9rem 0 0; font-size:0.86rem; color:var(--purple); font-weight:600;">
+              → Boardroom address &amp; calendar invite will be shared on confirmation. Up to 2 co-founders may attend.
+            </p>
           </div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <span class="step-badge">02</span>
-            <h3>Select meeting format</h3>
+        <!-- Sticky Advisory Pass -->
+        <aside class="summary-card" aria-label="Booking summary">
+          <div class="summary-head">
+            <strong style="font-family:var(--disp); font-size:0.95rem;">ADVISORY PASS</strong>
+            <span class="mono" style="color:#D7C7FF; font-size:0.74rem;" id="sum-badge">ONLINE · VIDEO</span>
           </div>
-          <div class="format-grid">
-            <button type="button" class="format-btn selected" id="btn-online" data-mode="online">
-              <div class="f-top">
-                <b>Online · Video</b>
-                <span class="f-price">₹999</span>
-              </div>
-              <small>45 mins • Google Meet / Zoom link sent on confirmation</small>
-            </button>
-            <button type="button" class="format-btn" id="btn-irl" data-mode="irl">
-              <div class="f-top">
-                <b>In-Person · IRL</b>
-                <span class="f-price">₹4,999</span>
-              </div>
-              <small>60 mins • Delhi NCR Advisory Desk (CP / Gurgaon)</small>
-            </button>
+          <div class="summary-body">
+            <div class="summary-row"><span>Mentor</span><strong>Raushan Kumar</strong></div>
+            <div class="summary-row"><span>Format</span><strong id="sum-mode">Online (Video Call)</strong></div>
+            <div class="summary-row"><span>Duration</span><strong id="sum-duration">45 mins</strong></div>
+            <div class="summary-row"><span>Slot &amp; Details</span><strong>Via Calendly</strong></div>
+            <div class="summary-total">
+              <span>Session Fee</span>
+              <b id="sum-price" data-val="999">₹999</b>
+            </div>
+            <p style="font-size:0.82rem; color:var(--ink-soft); margin:0 0 1.2rem;">No upfront forms. Pay the session fee and pick your date, time, and share your deck directly inside Calendly.</p>
+            <button type="button" id="pay-cta" class="btn" style="width:100%;">Pay ₹999 &amp; Open Calendly →</button>
           </div>
-          <p id="irl-note" style="display:none; margin:0.9rem 0 0; font-size:0.86rem; color:var(--purple); font-weight:600;">
-            → Boardroom address &amp; calendar pass will be emailed immediately. Up to 2 co-founders may join.
-          </p>
-        </div>
+        </aside>
+      </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <span class="step-badge">03</span>
-            <h3>Pick date &amp; time (IST)</h3>
+      <!-- Step 3: DAN-Style Embedded Calendly Scheduler (Unlocks after Payment) -->
+      <div class="calendly-section" id="calendly-section">
+        <div class="calendly-frame">
+          <div class="calendly-chrome">
+            <div class="chrome-dots"><span></span><span></span><span></span></div>
+            <span class="mono" style="color:#D7C7FF; font-size:0.72rem;">STARTUPMENTOR.CLUB · SECURE CALENDLY SCHEDULER</span>
+            <span style="width:36px;"></span>
           </div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="book-date">Preferred Date</label>
-              <input type="date" id="book-date" name="date" required>
+          <div class="verified-strip">
+            <div>
+              <strong style="color:var(--purple);">✓ Payment Verified</strong>
+              <span id="paid-summary" style="margin-left:0.5rem; color:var(--black);"></span>
             </div>
-            <div class="field">
-              <label for="book-city">Timezone</label>
-              <input type="text" id="book-city" value="IST (Asia/Kolkata)" readonly>
-            </div>
+            <span class="mono" id="paid-ref" style="color:var(--ink-soft);"></span>
           </div>
-          <div style="margin-top:1rem;">
-            <label style="font-size:0.84rem; font-weight:600; display:block;">Available Slots</label>
-            <div class="slot-grid" id="slot-grid">
-              <button type="button" class="slot-btn selected" data-slot="11:00 AM">11:00 AM</button>
-              <button type="button" class="slot-btn" data-slot="12:30 PM">12:30 PM</button>
-              <button type="button" class="slot-btn" data-slot="03:00 PM">03:00 PM</button>
-              <button type="button" class="slot-btn" data-slot="04:30 PM">04:30 PM</button>
-              <button type="button" class="slot-btn" data-slot="06:00 PM">06:00 PM</button>
-              <button type="button" class="slot-btn" data-slot="07:30 PM">07:30 PM</button>
-            </div>
-          </div>
+          <div id="calendly-mount" style="min-width:320px; height:700px; background:#fff;"></div>
         </div>
+      </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <span class="step-badge">04</span>
-            <h3>Founder &amp; startup details</h3>
-          </div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="f-name">Full Name *</label>
-              <input type="text" id="f-name" required placeholder="e.g. Aarav Sharma">
-            </div>
-            <div class="field">
-              <label for="f-email">Work Email *</label>
-              <input type="email" id="f-email" required placeholder="aarav@startup.in">
-            </div>
-            <div class="field">
-              <label for="f-phone">WhatsApp / Phone *</label>
-              <input type="tel" id="f-phone" required placeholder="+91 98XXXXXXXX">
-            </div>
-            <div class="field">
-              <label for="f-startup">Startup Name *</label>
-              <input type="text" id="f-startup" required placeholder="e.g. FinFlow Labs">
-            </div>
-            <div class="field">
-              <label for="f-stage">Current Stage</label>
-              <select id="f-stage">
-                <option>Idea / Pre-MVP</option>
-                <option>MVP / Early Traction</option>
-                <option>Pre-Seed / Raising</option>
-                <option>Seed / Revenue Stage</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-deck">Pitch Deck or Website URL</label>
-              <input type="url" id="f-deck" placeholder="https://...">
-            </div>
-            <div class="field full">
-              <label for="f-notes">What is the #1 problem you want to solve? *</label>
-              <textarea id="f-notes" rows="3" required placeholder="Share your key question, metrics, or fundraising target so the mentor can prepare."></textarea>
-            </div>
-          </div>
+      <!-- DAN-style What to Expect Steps -->
+      <div class="expect-grid">
+        <div class="expect-card">
+          <span>STEP 01</span>
+          <h4>Choose Online or IRL</h4>
+          <p>Pick a 45-min video session (₹999) or a 60-min Delhi NCR boardroom meeting (₹4,999).</p>
         </div>
-      </form>
-
-      <!-- Advisory Pass Summary -->
-      <aside class="summary-card" aria-label="Booking summary">
-        <div class="summary-head">
-          <strong style="font-family:var(--disp); font-size:0.95rem;">ADVISORY PASS</strong>
-          <span class="mono" style="color:#D7C7FF; font-size:0.74rem;" id="sum-badge">ONLINE · VIDEO</span>
+        <div class="expect-card">
+          <span>STEP 02</span>
+          <h4>Complete Payment</h4>
+          <p>Verify your session pass via UPI, Card, or Netbanking in seconds.</p>
         </div>
-        <div class="summary-body">
-          <div class="summary-row"><span>Mentor</span><strong id="sum-mentor">Raushan Kumar</strong></div>
-          <div class="summary-row"><span>Format</span><strong id="sum-mode">Online (Video Call)</strong></div>
-          <div class="summary-row"><span>Duration</span><strong id="sum-duration">45 mins</strong></div>
-          <div class="summary-row"><span>Date</span><strong id="sum-date">—</strong></div>
-          <div class="summary-row"><span>Time (IST)</span><strong id="sum-slot">11:00 AM</strong></div>
-          <div class="summary-total">
-            <span>Session Fee</span>
-            <b id="sum-price" data-val="999">₹999</b>
-          </div>
-          <p style="font-size:0.82rem; color:var(--ink-soft); margin:0 0 1.2rem;">Includes pre-session brief review &amp; written action summary.</p>
-          <button type="submit" form="booking-form" class="btn" style="width:100%;">Confirm &amp; Lock Slot →</button>
-
-          <div id="confirm-box" class="confirm-box" role="status" aria-live="polite">
-            <strong style="color:var(--purple); display:block; margin-bottom:0.35rem; font-family:var(--mono); font-size:0.82rem;">SLOT LOCKED · CONFIRMED</strong>
-            <p id="confirm-text" style="margin:0; font-size:0.88rem; color:var(--black);"></p>
-          </div>
+        <div class="expect-card">
+          <span>STEP 03</span>
+          <h4>Pick Slot on Calendly</h4>
+          <p>Raushan’s live Calendly opens right here—choose your preferred date and time.</p>
         </div>
-      </aside>
+        <div class="expect-card">
+          <span>STEP 04</span>
+          <h4>Get Actionable Clarity</h4>
+          <p>Leave with concrete feedback on your deck, pricing, GTM, or angel round.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
+
+<!-- Razorpay-style Checkout Modal -->
+<div class="pay-modal-backdrop" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title">
+  <div class="pay-modal">
+    <div class="pay-modal-head">
+      <div>
+        <strong id="pay-modal-title" style="font-family:var(--disp); font-size:1.05rem; display:block;">startupmentor.club</strong>
+        <small style="opacity:0.9;">1:1 Advisory with Raushan Kumar</small>
+      </div>
+      <strong style="font-family:var(--disp); font-size:1.35rem;" id="modal-amount">₹999</strong>
+    </div>
+    <div class="pay-modal-body">
+      <div style="font-size:0.86rem; color:var(--ink-soft);">
+        Format: <strong style="color:var(--black);" id="modal-format">Online · Video (45 mins)</strong>
+      </div>
+      <div style="display:grid; gap:0.55rem;">
+        <button type="button" class="pay-method selected" data-method="UPI / QR"><span>UPI / PhonePe / GPay</span><span class="mono" style="color:var(--purple);">INSTANT</span></button>
+        <button type="button" class="pay-method" data-method="Card"><span>Credit / Debit Card</span><span class="mono">VISA / MC</span></button>
+        <button type="button" class="pay-method" data-method="Netbanking"><span>Netbanking</span><span class="mono">ALL BANKS</span></button>
+      </div>
+      <button type="button" id="complete-payment-btn" class="btn" style="width:100%;">Complete Payment &amp; Unlock Calendly →</button>
+      <button type="button" id="close-modal-btn" class="btn out sm" style="width:100%;">Cancel</button>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -201,10 +378,10 @@
       </div>
       <div>
         <h4>Platform</h4>
-        <a href="mentors.html">Browse Mentors</a>
+        <a href="mentors.html">The Mentor</a>
         <a href="book.html?mode=online">Book Online</a>
         <a href="book.html?mode=irl">Book In-Person (IRL)</a>
-        <a href="programme.html">12-Week Programme</a>
+        <a href="programme.html">12-Week Plan</a>
       </div>
       <div>
         <h4>Company</h4>
@@ -225,100 +402,88 @@
   </div>
 </footer>
 
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script src="app.js"></script>
 <script>
 (function () {
   const params = new URLSearchParams(window.location.search);
-  const mentorSelect = document.getElementById('mentor-select');
   const btnOnline = document.getElementById('btn-online');
   const btnIrl = document.getElementById('btn-irl');
   const irlNote = document.getElementById('irl-note');
-  const dateInput = document.getElementById('book-date');
-  const notesInput = document.getElementById('f-notes');
-  const slotButtons = document.querySelectorAll('.slot-btn');
   const sumPriceEl = document.getElementById('sum-price');
+  const payCta = document.getElementById('pay-cta');
 
-  const generalOption = {
-    id: 'general-advisory',
-    name: 'General Founder Advisory (Auto-matched)',
-    role: 'DAN Venture Desk'
-  };
-  const allOptions = [...MENTORS, generalOption];
-
-  mentorSelect.innerHTML = allOptions.map(m =>
-    `<option value="${m.id}">${m.name} — ${m.role}</option>`
-  ).join('');
-
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const yyyy = tomorrow.getFullYear();
-  const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-  const dd = String(tomorrow.getDate()).padStart(2, '0');
-  dateInput.min = `${yyyy}-${mm}-${dd}`;
-  dateInput.value = `${yyyy}-${mm}-${dd}`;
+  const payModal = document.getElementById('pay-modal');
+  const modalAmount = document.getElementById('modal-amount');
+  const modalFormat = document.getElementById('modal-format');
+  const calendlySection = document.getElementById('calendly-section');
+  const calendlyMount = document.getElementById('calendly-mount');
 
   let selectedMode = params.get('mode') === 'irl' ? 'irl' : 'online';
-  let selectedSlot = '11:00 AM';
-
-  const requestedMentor = params.get('mentor');
-  if (requestedMentor && allOptions.some(m => m.id === requestedMentor)) {
-    mentorSelect.value = requestedMentor;
-  }
-
-  const requestedTopic = params.get('topic');
-  if (requestedTopic) {
-    notesInput.value = requestedTopic;
-  }
-
-  function getSelectedMentor() {
-    return allOptions.find(m => m.id === mentorSelect.value) || allOptions[0];
-  }
 
   function updateUI() {
-    const mentor = getSelectedMentor();
+    const fee = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
     btnOnline.classList.toggle('selected', selectedMode === 'online');
     btnIrl.classList.toggle('selected', selectedMode === 'irl');
     irlNote.style.display = selectedMode === 'irl' ? 'block' : 'none';
 
     document.getElementById('sum-badge').textContent = selectedMode === 'irl' ? 'IRL · DELHI NCR' : 'ONLINE · VIDEO';
-    document.getElementById('sum-mentor').textContent = mentor.name;
     document.getElementById('sum-mode').textContent = selectedMode === 'irl' ? 'In-Person (IRL • Delhi NCR)' : 'Online (Video Call)';
     document.getElementById('sum-duration').textContent = selectedMode === 'irl' ? '60 mins' : '45 mins';
-    document.getElementById('sum-date').textContent = dateInput.value || '—';
-    document.getElementById('sum-slot').textContent = selectedSlot;
-
-    const targetPrice = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
-    animatePrice(sumPriceEl, targetPrice);
+    payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
+    animatePrice(sumPriceEl, fee);
   }
-
-  mentorSelect.addEventListener('change', updateUI);
-  dateInput.addEventListener('change', updateUI);
 
   btnOnline.addEventListener('click', () => { selectedMode = 'online'; updateUI(); });
   btnIrl.addEventListener('click', () => { selectedMode = 'irl'; updateUI(); });
 
-  slotButtons.forEach(btn => {
+  document.querySelectorAll('.pay-method').forEach(btn => {
     btn.addEventListener('click', () => {
-      slotButtons.forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      selectedSlot = btn.dataset.slot;
-      updateUI();
     });
   });
 
-  document.getElementById('booking-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const mentor = getSelectedMentor();
-    const fee = formatINR(selectedMode === 'irl' ? PRICING.irl : PRICING.online);
-    const name = document.getElementById('f-name').value.trim();
-    const email = document.getElementById('f-email').value.trim();
-    const ref = 'OVL-' + Math.floor(100000 + Math.random() * 900000);
+  payCta.addEventListener('click', () => {
+    const fee = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
+    modalAmount.textContent = formatINR(fee);
+    modalFormat.textContent = selectedMode === 'irl' ? 'In-Person · IRL (60 mins, Delhi NCR)' : 'Online · Video (45 mins)';
 
-    const confirmBox = document.getElementById('confirm-box');
-    const confirmText = document.getElementById('confirm-text');
-    confirmText.innerHTML = `Ref <strong>${ref}</strong>: ${name}, your <strong>${selectedMode === 'irl' ? 'In-Person (IRL)' : 'Online'}</strong> session with <strong>${mentor.name}</strong> on <strong>${dateInput.value} at ${selectedSlot}</strong> (${fee}) is locked. Payment &amp; calendar details have been sent to <strong>${email}</strong>.`;
-    confirmBox.classList.add('show');
-    confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.getElementById('pill-1').className = 'st-pill done';
+    document.getElementById('pill-2').className = 'st-pill active';
+    payModal.classList.add('open');
+  });
+
+  document.getElementById('close-modal-btn').addEventListener('click', () => {
+    payModal.classList.remove('open');
+    document.getElementById('pill-1').className = 'st-pill active';
+    document.getElementById('pill-2').className = 'st-pill';
+  });
+
+  document.getElementById('complete-payment-btn').addEventListener('click', () => {
+    const fee = formatINR(selectedMode === 'irl' ? PRICING.irl : PRICING.online);
+    const payId = 'pay_DAN' + Math.floor(100000 + Math.random() * 900000);
+
+    payModal.classList.remove('open');
+    document.getElementById('pill-2').className = 'st-pill done';
+    document.getElementById('pill-3').className = 'st-pill active';
+
+    document.getElementById('paid-summary').textContent = `${selectedMode === 'irl' ? 'In-Person (IRL)' : 'Online Video'} (${fee})`;
+    document.getElementById('paid-ref').textContent = `REF: ${payId}`;
+
+    calendlySection.classList.add('unlocked');
+    calendlyMount.innerHTML = '';
+
+    if (window.Calendly && typeof window.Calendly.initInlineWidget === 'function') {
+      window.Calendly.initInlineWidget({
+        url: MENTOR.calendlyUrl,
+        parentElement: calendlyMount
+      });
+    } else {
+      calendlyMount.innerHTML = `<iframe src="${MENTOR.calendlyUrl}" width="100%" height="700" frameborder="0" title="Schedule with Raushan Kumar"></iframe>`;
+    }
+
+    calendlySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   updateUI();
