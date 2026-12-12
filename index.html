@@ -314,69 +314,75 @@
       const h = hero.clientHeight;
       const isMobile = w < 780;
 
-      const size = isMobile ? 48 : 64;
-      const gap = isMobile ? 10 : 12;
+      if (isMobile) {
+        // Mobile: clean, uncrowded bottom strip below content (no overlap behind text)
+        const size = 48;
+        const gap = 12;
+        const step = size + gap;
+        const cols = Math.floor((w - 24) / step);
+        const offsetX = Math.floor((w - (cols * step - gap)) / 2);
+        const startY = Math.ceil(contentRect.bottom - heroRect.top) + 22;
+        const rows = Math.max(1, Math.min(2, Math.floor((h - startY) / step) + 1));
+
+        let html = '';
+        let photoIdx = 0;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = offsetX + c * step;
+            const y = startY + r * step;
+            const isPhoto = (r + c) % 2 === 0 && photoIdx < photos.length;
+            const delay = (0.45 + c * 0.06 + r * 0.08).toFixed(2);
+            if (isPhoto) {
+              const src = photos[photoIdx++];
+              html += `<div class="m-tile photo from-bottom" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt="" loading="lazy"></div>`;
+            } else {
+              html += `<div class="m-tile from-bottom" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
+            }
+          }
+        }
+        mosaic.innerHTML = html;
+        lastWidth = w;
+        return;
+      }
+
+      // Desktop / Tablet: exact full-edge left, right & bottom mosaic
+      const size = 64;
+      const gap = 12;
       const step = size + gap;
       const cols = Math.ceil(w / step) + 1;
       const rows = Math.ceil(h / step) + 1;
       const offsetX = Math.floor((w - (cols * step - gap)) / 2);
 
-      // Exact bounding box of centered hero content relative to hero + breathing room
-      const padX = isMobile ? 16 : 36;
-      const padTop = isMobile ? 20 : 28;
-      const padBottom = isMobile ? 22 : 34;
-      const safeLeft = (contentRect.left - heroRect.left) - padX;
-      const safeRight = (contentRect.right - heroRect.left) + padX;
-      const safeTop = (contentRect.top - heroRect.top) - padTop;
-      const safeBottom = (contentRect.bottom - heroRect.top) + padBottom;
+      const safeLeft = w * 0.5 - 385;
+      const safeRight = w * 0.5 + 385;
+      const safeTop = h * 0.06;
+      const safeBottom = h * 0.84;
 
       let html = '';
       let photoIdx = 0;
-      const photoMap = new Set();
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = offsetX + c * step;
-          const y = (isMobile ? 12 : 16) + r * step;
-
-          // Skip any tile that intersects the content safe zone
-          const overlapsX = (x + size) > safeLeft && x < safeRight;
-          const overlapsY = (y + size) > safeTop && y < safeBottom;
-          if (overlapsX && overlapsY) {
-            continue;
-          }
-
-          // On mobile, skip top row completely if there isn't enough room above content
-          if (isMobile && y < safeTop && (y + size) > safeTop - 4) {
-            continue;
-          }
-
-          // Sparse, non-adjacent photo placement (never two photos touching)
-          const hasNeighborPhoto =
-            photoMap.has(`${r - 1},${c}`) ||
-            photoMap.has(`${r},${c - 1}`) ||
-            photoMap.has(`${r - 1},${c - 1}`);
-
-          const wantsPhoto = isMobile
-            ? ((r * 3 + c * 5) % 4 === 0)
-            : ((r * 5 + c * 7) % 4 === 0);
-
-          const isPhoto = wantsPhoto && !hasNeighborPhoto && photoIdx < photos.length;
-          if (isPhoto) {
-            photoMap.add(`${r},${c}`);
-          }
-
+          const y = 16 + r * step;
           const cx = x + size / 2;
           const cy = y + size / 2;
+
+          if (cx > safeLeft && cx < safeRight && cy > safeTop && cy < safeBottom) {
+            continue;
+          }
+
+          const isPhoto = ((r * 7 + c * 11) % 3 === 0) && !(r === 0 && c > 2 && c < cols - 3);
           const dir = cy >= safeBottom
             ? 'from-bottom'
             : (cx < w * 0.5 ? 'from-left' : 'from-right');
 
           const dist = Math.abs(cx - w * 0.5) / (w * 0.5);
-          const delay = (0.45 + (1 - Math.min(1, dist)) * 0.3 + (r % 4) * 0.05).toFixed(2);
+          const delay = (0.48 + (1 - Math.min(1, dist)) * 0.35 + (r % 4) * 0.06).toFixed(2);
 
           if (isPhoto) {
-            const src = photos[photoIdx++];
+            const src = photos[photoIdx % photos.length];
+            photoIdx++;
             html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt="" loading="lazy"></div>`;
           } else {
             html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
