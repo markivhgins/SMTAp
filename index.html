@@ -304,21 +304,27 @@
       'assets/about2.jpg'
     ];
 
+    let lastWidth = 0;
+
     function buildMosaic() {
       const w = hero.clientWidth;
       const h = hero.clientHeight;
-      const size = 64;
-      const gap = 12;
+      const isMobile = w < 780;
+      const isTablet = w >= 780 && w < 1100;
+
+      const size = isMobile ? 46 : 64;
+      const gap = isMobile ? 8 : 12;
       const step = size + gap;
       const cols = Math.ceil(w / step) + 1;
       const rows = Math.ceil(h / step) + 1;
       const offsetX = Math.floor((w - (cols * step - gap)) / 2);
 
       // Center safe zone where headline, CTAs & proof sit
-      const safeLeft = w * 0.5 - 385;
-      const safeRight = w * 0.5 + 385;
-      const safeTop = h * 0.06;
-      const safeBottom = h * 0.84;
+      const halfSafe = isMobile ? (w * 0.5 - 12) : (isTablet ? 295 : 385);
+      const safeLeft = w * 0.5 - halfSafe;
+      const safeRight = w * 0.5 + halfSafe;
+      const safeTop = isMobile ? 64 : h * 0.06;
+      const safeBottom = isMobile ? h - 108 : h * 0.84;
 
       let html = '';
       let photoIdx = 0;
@@ -326,7 +332,7 @@
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const x = offsetX + c * step;
-          const y = 16 + r * step;
+          const y = (isMobile ? 10 : 16) + r * step;
           const cx = x + size / 2;
           const cy = y + size / 2;
 
@@ -335,15 +341,23 @@
             continue;
           }
 
-          // Deterministic checker-like organic scatter for photo tiles
-          const isPhoto = ((r * 7 + c * 11) % 3 === 0) && !(r === 0 && c > 2 && c < cols - 3);
-          const dir = cy >= safeBottom
-            ? 'from-bottom'
-            : (cx < w * 0.5 ? 'from-left' : 'from-right');
+          // On mobile, keep top & bottom rows crisp and balanced
+          const isPhoto = isMobile
+            ? ((r + c) % 2 === 0)
+            : (((r * 7 + c * 11) % 3 === 0) && !(r === 0 && c > 2 && c < cols - 3));
 
-          // Delay starts at 0.48s (after main text finishes sliding)
+          let dir;
+          if (isMobile) {
+            dir = cy <= safeTop ? (cx < w * 0.5 ? 'from-left' : 'from-right') : 'from-bottom';
+          } else {
+            dir = cy >= safeBottom
+              ? 'from-bottom'
+              : (cx < w * 0.5 ? 'from-left' : 'from-right');
+          }
+
+          // Delay starts at 0.45s (after main text finishes sliding)
           const dist = Math.abs(cx - w * 0.5) / (w * 0.5);
-          const delay = (0.48 + (1 - Math.min(1, dist)) * 0.35 + (r % 4) * 0.06).toFixed(2);
+          const delay = (0.45 + (1 - Math.min(1, dist)) * 0.3 + (r % 4) * 0.05).toFixed(2);
 
           if (isPhoto) {
             const src = photos[photoIdx % photos.length];
@@ -355,13 +369,19 @@
         }
       }
       mosaic.innerHTML = html;
+      lastWidth = w;
     }
 
     buildMosaic();
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(buildMosaic, 150);
+      resizeTimer = setTimeout(() => {
+        // Avoid re-triggering entrance animation on mobile vertical address-bar scroll
+        if (Math.abs(hero.clientWidth - lastWidth) > 20) {
+          buildMosaic();
+        }
+      }, 150);
     });
   })();
 
