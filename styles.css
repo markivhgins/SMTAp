@@ -2001,9 +2001,15 @@ footer .mk::after {
 .tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s; }
 
 @media (max-width: 900px) {
-  .sg2, .pick { grid-template-columns: 1fr; }
-  .pcard { max-width: 300px; }
-  .pcols { grid-template-columns: 1fr; }
+  .sg2, .pick { grid-template-columns: 1fr; gap: 1.25rem; }
+  .pcard { max-width: 270px; margin: 0.75rem auto 0; transform: none !important; }
+  .pks { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pk { padding: 0.7rem 0.75rem 0.85rem; border-radius: 12px; }
+  .pk:hover { transform: none; }
+  .pk .mono { font-size: 0.64rem; }
+  .pk h3 { font-size: 0.88rem; line-height: 1.2; }
+  .ppanel { min-height: auto; padding: 1.35rem; box-shadow: 4px 4px 0 var(--purple); }
+  .pcols { grid-template-columns: 1fr; gap: 0.9rem; margin: 1.1rem 0; }
 }
 
 @media (max-width: 700px) {
@@ -2074,16 +2080,16 @@ footer .mk::after {
     max-width: 340px;
     scroll-snap-align: start;
   }
-  /* Compact horizontal step pills on mobile for How It Works */
+  /* Compact horizontal step pills + single active card on mobile for How It Works */
   .sticky-steps {
     position: static;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
   }
   .how-step {
-    padding: 0.75rem 0.65rem;
+    padding: 0.65rem 0.55rem;
     border-left: 0;
     border-bottom: 3px solid var(--rule);
     background: var(--offwhite);
@@ -2094,11 +2100,21 @@ footer .mk::after {
     background: var(--purple-soft);
   }
   .how-step h3 {
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     line-height: 1.2;
   }
   .how-step p {
     display: none;
+  }
+  .how-cards {
+    display: block;
+  }
+  .how-card {
+    display: none;
+  }
+  .how-card.mob-active {
+    display: block;
+    animation: heroCenterIn 0.35s var(--ease) both;
   }
 }
 

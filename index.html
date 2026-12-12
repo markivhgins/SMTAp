@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#5B21E6">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="sprog" aria-hidden="true"></div>
@@ -160,7 +160,7 @@
         </div>
 
         <div class="how-cards">
-          <div class="how-card" data-how-card="0">
+          <div class="how-card mob-active" data-how-card="0">
             <video src="assets/session-clip.mp4" autoplay muted loop playsinline controls aria-label="Mentorship session clip"></video>
             <div class="media-caption">
               <strong>Live Founder Advisory</strong>
@@ -756,18 +756,22 @@
 
     function setActiveStep(index) {
       stepButtons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+      cards.forEach((card, i) => card.classList.toggle('mob-active', i === index));
     }
 
     stepButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.step);
         setActiveStep(idx);
-        cards[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (window.innerWidth > 900) {
+          cards[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
     });
 
     if ('IntersectionObserver' in window && cards.length) {
       const cardObserver = new IntersectionObserver((entries) => {
+        if (window.innerWidth <= 900) return;
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             setActiveStep(Number(entry.target.dataset.howCard));
