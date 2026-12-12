@@ -517,12 +517,12 @@ header.nav {
   }
   .hero-landing {
     min-height: calc(100svh - 96px);
-    padding: 2.25rem 0 5.5rem;
+    padding: 5.75rem 0 6.75rem;
   }
   .hero-mosaic {
-    opacity: 0.95;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 82%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 82%, transparent 100%);
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .m-tile {
     width: 48px;

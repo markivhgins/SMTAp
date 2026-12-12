@@ -315,31 +315,47 @@
       const isMobile = w < 780;
 
       if (isMobile) {
-        // Mobile: clean, uncrowded bottom strip below content (no overlap behind text)
+        // Mobile: 1 clean top row + 1 clean bottom row, sliding in from left & right after text
         const size = 48;
         const gap = 12;
         const step = size + gap;
         const cols = Math.floor((w - 24) / step);
         const offsetX = Math.floor((w - (cols * step - gap)) / 2);
-        const startY = Math.ceil(contentRect.bottom - heroRect.top) + 22;
-        const rows = Math.max(1, Math.min(2, Math.floor((h - startY) / step) + 1));
+        const topY = 14;
+        const bottomY = Math.max(Math.ceil(contentRect.bottom - heroRect.top) + 20, h - size - 18);
 
         let html = '';
         let photoIdx = 0;
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const x = offsetX + c * step;
-            const y = startY + r * step;
-            const isPhoto = (r + c) % 2 === 0 && photoIdx < photos.length;
-            const delay = (0.45 + c * 0.06 + r * 0.08).toFixed(2);
-            if (isPhoto) {
-              const src = photos[photoIdx++];
-              html += `<div class="m-tile photo from-bottom" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt="" loading="lazy"></div>`;
-            } else {
-              html += `<div class="m-tile from-bottom" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
-            }
+        const mid = cols / 2;
+
+        // Top row
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + c * step;
+          const dir = c < mid ? 'from-left' : 'from-right';
+          const delay = (0.45 + Math.abs(c - mid) * 0.06).toFixed(2);
+          const isPhoto = c % 2 === 0;
+          if (isPhoto) {
+            const src = photos[photoIdx++ % photos.length];
+            html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${topY}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
+          } else {
+            html += `<div class="m-tile ${dir}" style="left:${x}px;top:${topY}px;animation-delay:${delay}s"></div>`;
           }
         }
+
+        // Bottom row
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + c * step;
+          const dir = c < mid ? 'from-left' : 'from-right';
+          const delay = (0.58 + Math.abs(c - mid) * 0.06).toFixed(2);
+          const isPhoto = c % 2 === 1;
+          if (isPhoto) {
+            const src = photos[photoIdx++ % photos.length];
+            html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${bottomY}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
+          } else {
+            html += `<div class="m-tile ${dir}" style="left:${x}px;top:${bottomY}px;animation-delay:${delay}s"></div>`;
+          }
+        }
+
         mosaic.innerHTML = html;
         lastWidth = w;
         return;
@@ -393,12 +409,8 @@
       lastWidth = w;
     }
 
-    // Build after fonts/layout settle so contentRect is exact
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(buildMosaic);
-    } else {
-      buildMosaic();
-    }
+    // Build immediately so entrance animation plays right on load
+    buildMosaic();
 
     let resizeTimer;
     window.addEventListener('resize', () => {
