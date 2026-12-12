@@ -315,44 +315,50 @@
       const isMobile = w < 780;
 
       if (isMobile) {
-        // Mobile: 1 clean top row + 1 clean bottom row, sliding in from left & right after text
-        const size = 48;
-        const gap = 12;
+        // Mobile: 2 clean top rows + 2 clean bottom rows sliding in from left & right after text
+        const size = 46;
+        const gap = 10;
         const step = size + gap;
-        const cols = Math.floor((w - 24) / step);
+        const cols = Math.floor((w - 16) / step);
         const offsetX = Math.floor((w - (cols * step - gap)) / 2);
-        const topY = 14;
-        const bottomY = Math.max(Math.ceil(contentRect.bottom - heroRect.top) + 20, h - size - 18);
+        const topStartY = 10;
+        const bottomStartY = Math.max(Math.ceil(contentRect.bottom - heroRect.top) + 18, h - (2 * step) - 10);
 
         let html = '';
         let photoIdx = 0;
         const mid = cols / 2;
 
-        // Top row
-        for (let c = 0; c < cols; c++) {
-          const x = offsetX + c * step;
-          const dir = c < mid ? 'from-left' : 'from-right';
-          const delay = (0.45 + Math.abs(c - mid) * 0.06).toFixed(2);
-          const isPhoto = c % 2 === 0;
-          if (isPhoto) {
-            const src = photos[photoIdx++ % photos.length];
-            html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${topY}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
-          } else {
-            html += `<div class="m-tile ${dir}" style="left:${x}px;top:${topY}px;animation-delay:${delay}s"></div>`;
+        // 2 Top rows
+        for (let r = 0; r < 2; r++) {
+          const y = topStartY + r * step;
+          for (let c = 0; c < cols; c++) {
+            const x = offsetX + c * step;
+            const dir = c < mid ? 'from-left' : 'from-right';
+            const delay = (0.42 + Math.abs(c - mid) * 0.05 + r * 0.07).toFixed(2);
+            const isPhoto = (r + c) % 2 === 0 || (r === 1 && c === Math.floor(mid));
+            if (isPhoto) {
+              const src = photos[photoIdx++ % photos.length];
+              html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
+            } else {
+              html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
+            }
           }
         }
 
-        // Bottom row
-        for (let c = 0; c < cols; c++) {
-          const x = offsetX + c * step;
-          const dir = c < mid ? 'from-left' : 'from-right';
-          const delay = (0.58 + Math.abs(c - mid) * 0.06).toFixed(2);
-          const isPhoto = c % 2 === 1;
-          if (isPhoto) {
-            const src = photos[photoIdx++ % photos.length];
-            html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${bottomY}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
-          } else {
-            html += `<div class="m-tile ${dir}" style="left:${x}px;top:${bottomY}px;animation-delay:${delay}s"></div>`;
+        // 2 Bottom rows
+        for (let r = 0; r < 2; r++) {
+          const y = bottomStartY + r * step;
+          for (let c = 0; c < cols; c++) {
+            const x = offsetX + c * step;
+            const dir = c < mid ? 'from-left' : 'from-right';
+            const delay = (0.54 + Math.abs(c - mid) * 0.05 + r * 0.07).toFixed(2);
+            const isPhoto = (r + c) % 2 === 1;
+            if (isPhoto) {
+              const src = photos[photoIdx++ % photos.length];
+              html += `<div class="m-tile photo ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"><img src="${src}" alt=""></div>`;
+            } else {
+              html += `<div class="m-tile ${dir}" style="left:${x}px;top:${y}px;animation-delay:${delay}s"></div>`;
+            }
           }
         }
 
