@@ -6,7 +6,7 @@ const PRICING_INR = {
 const DEFAULT_RAZORPAY_KEY_ID = 'rzp_live_TLIG8z146259uX';
 
 const DEFAULT_GOOGLE_APP_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbxGgY_E6qcZVp6fFO2-FTc_FVOUajdAaXcFU0n7YvXVOIApTO_sOMiLN_bmsNV3X4TU/exec';
+  'https://script.google.com/macros/s/AKfycbwV0Uh27PqNWefBQmnuMOvmHs_QHV8o5pCd8rKobeEK86NwhpQtyLYWuxYCb0b0kex7/exec';
 
 const CALENDLY_URL =
   'https://calendly.com/delhiangelnetwork/meeting-with-mr-raushan-kumar-by-delhi-angel-network?hide_event_type_details=1&hide_gdpr_banner=1';
