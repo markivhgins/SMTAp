@@ -2,7 +2,7 @@
  * startupmentor.club — Google Apps Script Backend
  * Handles Razorpay order creation, HMAC-SHA256 payment verification,
  * Google Sheet logging ("StartupMentor Bookings"), Admin email alerts,
- * and Calendly scheduling event logging.
+ * Calendly scheduling event logging, and CacheService rate limiting.
  */
 
 var MEETING_PRICES = {
@@ -13,8 +13,57 @@ var MEETING_PRICES = {
 var CALENDLY_URL =
   "https://calendly.com/delhiangelnetwork/meeting-with-mr-raushan-kumar-by-delhi-angel-network?hide_event_type_details=1&hide_gdpr_banner=1";
 
+var RATE_LIMIT_EXEMPT_ACTIONS = {
+  meeting_verify_payment: true
+};
+
 function getProp(key, fallback) {
   return PropertiesService.getScriptProperties().getProperty(key) || fallback || "";
+}
+
+function sanitizeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function clampPayloadStrings(data) {
+  if (!data || typeof data !== "object") return;
+  for (var key in data) {
+    if (Object.prototype.hasOwnProperty.call(data, key) && typeof data[key] === "string") {
+      if (data[key].length > 500) {
+        data[key] = data[key].substring(0, 500);
+      }
+    }
+  }
+}
+
+function enforceSafetyAndRateLimit(data) {
+  if (!data || typeof data !== "object") {
+    throw new Error("Invalid request payload.");
+  }
+  if (data.hp_website && String(data.hp_website).trim() !== "") {
+    throw new Error("Blocked automated request.");
+  }
+  clampPayloadStrings(data);
+
+  var action = String(data.action || "default").trim();
+  if (RATE_LIMIT_EXEMPT_ACTIONS[action]) {
+    return;
+  }
+
+  var cache = CacheService.getScriptCache();
+  var bucket = "rl_" + action + "_" + Math.floor(Date.now() / 60000);
+  var hits = Number(cache.get(bucket) || "0") + 1;
+  cache.put(bucket, String(hits), 120);
+
+  var maxPerMinute = action === "meeting_create_order" ? 30 : 40;
+  if (hits > maxPerMinute) {
+    throw new Error("Too many requests. Please wait a minute and try again.");
+  }
 }
 
 function getMasterSpreadsheet() {
@@ -61,11 +110,12 @@ function doOptions() {
 function doPost(e) {
   try {
     var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
+    if (raw.length > 32768) {
+      return jsonOut({ success: false, error: "Payload too large." });
+    }
     var data = JSON.parse(raw);
 
-    if (data.hp_website) {
-      return jsonOut({ success: false, error: "Blocked" });
-    }
+    enforceSafetyAndRateLimit(data);
 
     if (data.action === "meeting_create_order") {
       return handleMeetingCreateOrder(data);
@@ -77,7 +127,7 @@ function doPost(e) {
       return handleCalendlyScheduled(data);
     }
 
-    return jsonOut({ success: false, error: "Unknown action: " + data.action });
+    return jsonOut({ success: false, error: "Unknown action: " + sanitizeHtml(data.action) });
   } catch (err) {
     return jsonOut({ success: false, error: err.toString() });
   }
@@ -137,7 +187,7 @@ function verifyRazorpaySignature(orderId, paymentId, signature, secret) {
 function handleMeetingCreateOrder(data) {
   var meetingType = (data.meetingType || "online").toString().toLowerCase().trim();
   if (!MEETING_PRICES.hasOwnProperty(meetingType)) {
-    throw new Error("Invalid meetingType: " + meetingType);
+    throw new Error("Invalid meetingType: " + sanitizeHtml(meetingType));
   }
 
   var amountInr = MEETING_PRICES[meetingType];
@@ -172,15 +222,32 @@ function handleMeetingVerifyPayment(data) {
   var signature = String(data.razorpay_signature || "").trim();
   var secret = getProp("RAZORPAY_KEY_SECRET");
 
-  if (!paymentId || !orderId || !signature) {
-    throw new Error("Missing Razorpay payment verification parameters.");
+  if (!/^pay_[A-Za-z0-9]{8,}$/.test(paymentId) || !orderId || !signature) {
+    throw new Error("Missing or invalid Razorpay payment verification parameters.");
   }
   if (!verifyRazorpaySignature(orderId, paymentId, signature, secret)) {
     throw new Error("Payment signature verification failed.");
   }
 
+  var props = PropertiesService.getScriptProperties();
+  var replayKey = "verified_" + paymentId;
+  var alreadyVerified = props.getProperty(replayKey);
+  if (alreadyVerified) {
+    var existing = JSON.parse(alreadyVerified);
+    return jsonOut({
+      success: true,
+      verified: true,
+      duplicate: true,
+      bookingId: existing.bookingId,
+      meetingType: existing.meetingType,
+      amountInr: existing.amountInr,
+      paymentId: paymentId,
+      schedulerUrl: CALENDLY_URL
+    });
+  }
+
   var cacheKey = "order_" + orderId;
-  var cached = PropertiesService.getScriptProperties().getProperty(cacheKey);
+  var cached = props.getProperty(cacheKey);
   var details = cached ? JSON.parse(cached) : {
     bookingId: "SMC-MTG-VERIFIED",
     meetingType: (data.meetingType || "online").toString().toLowerCase().trim(),
@@ -206,20 +273,26 @@ function handleMeetingVerifyPayment(data) {
         subject: "[startupmentor.club] New Paid 1:1 Session (" + modeLabel + ") | ₹" + details.amountInr,
         htmlBody:
           "<h3>New Verified 1:1 Mentorship Booking</h3>" +
-          "<p><strong>Booking ID:</strong> " + details.bookingId + "</p>" +
-          "<p><strong>Mode:</strong> " + modeLabel + "</p>" +
+          "<p><strong>Booking ID:</strong> " + sanitizeHtml(details.bookingId) + "</p>" +
+          "<p><strong>Mode:</strong> " + sanitizeHtml(modeLabel) + "</p>" +
           "<p><strong>Amount:</strong> ₹" + details.amountInr + "</p>" +
-          "<p><strong>Payment ID:</strong> " + paymentId + "</p>" +
-          "<p><strong>Order ID:</strong> " + orderId + "</p>" +
-          "<p><strong>Time:</strong> " + details.submittedOn + "</p>"
+          "<p><strong>Payment ID:</strong> " + sanitizeHtml(paymentId) + "</p>" +
+          "<p><strong>Order ID:</strong> " + sanitizeHtml(orderId) + "</p>" +
+          "<p><strong>Time:</strong> " + sanitizeHtml(details.submittedOn) + "</p>"
       });
     } catch (mailErr) {
       Logger.log("Email error (non-blocking): " + mailErr);
     }
   }
 
+  props.setProperty(replayKey, JSON.stringify({
+    bookingId: details.bookingId,
+    meetingType: details.meetingType,
+    amountInr: details.amountInr
+  }));
+
   if (cached) {
-    PropertiesService.getScriptProperties().deleteProperty(cacheKey);
+    props.deleteProperty(cacheKey);
   }
 
   return jsonOut({
@@ -240,11 +313,11 @@ function handleCalendlyScheduled(data) {
     ["Logged On", "Mode", "Payment ID", "Order ID", "Calendly Event URI", "Invitee URI"],
     [
       loggedOn,
-      data.mode || "online",
-      data.paymentId || "",
-      data.orderId || "",
-      data.eventUri || "",
-      data.inviteeUri || ""
+      String(data.mode || "online").substring(0, 30),
+      String(data.paymentId || "").substring(0, 80),
+      String(data.orderId || "").substring(0, 80),
+      String(data.eventUri || "").substring(0, 300),
+      String(data.inviteeUri || "").substring(0, 300)
     ]
   );
   return jsonOut({ success: true, recorded: true });

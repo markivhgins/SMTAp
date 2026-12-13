@@ -95,6 +95,27 @@ async function notifyBookingWebhook(eventType, data) {
   }
 }
 
+const rateBuckets = new Map();
+
+function checkRateLimit(req, action, maxHits = 20, windowMs = 60000) {
+  const forwarded = req.headers?.['x-forwarded-for'] || '';
+  const ip = String(forwarded).split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
+  const key = `${action}:${ip}`;
+  const now = Date.now();
+  const entry = rateBuckets.get(key);
+
+  if (!entry || now > entry.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    return { allowed: true };
+  }
+
+  entry.count += 1;
+  if (entry.count > maxHits) {
+    return { allowed: false, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+  return { allowed: true };
+}
+
 module.exports = {
   PRICING_INR,
   DEFAULT_RAZORPAY_KEY_ID,
@@ -105,5 +126,6 @@ module.exports = {
   sendJson,
   readJsonBody,
   callAppsScript,
-  notifyBookingWebhook
+  notifyBookingWebhook,
+  checkRateLimit
 };

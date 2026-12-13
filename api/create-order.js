@@ -4,7 +4,8 @@ const {
   toDanMeetingType,
   sendJson,
   readJsonBody,
-  callAppsScript
+  callAppsScript,
+  checkRateLimit
 } = require('./_lib/config');
 
 module.exports = async function handler(req, res) {
@@ -18,8 +19,16 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 405, { error: 'Method not allowed' });
   }
 
+  const rl = checkRateLimit(req, 'create_order', 15, 60000);
+  if (!rl.allowed) {
+    return sendJson(res, 429, { error: 'Too many booking attempts. Please wait a moment and try again.' });
+  }
+
   try {
     const body = await readJsonBody(req);
+    if (body.hp_website && String(body.hp_website).trim() !== '') {
+      return sendJson(res, 400, { error: 'Blocked automated request.' });
+    }
     const mode = body.mode === 'irl' ? 'irl' : body.mode === 'online' ? 'online' : null;
     if (!mode) {
       return sendJson(res, 400, { error: 'Invalid session mode. Expected "online" or "irl".' });
