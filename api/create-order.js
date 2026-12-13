@@ -1,4 +1,11 @@
-const { PRICING_INR, sendJson, readJsonBody } = require('./_lib/config');
+const {
+  PRICING_INR,
+  DEFAULT_RAZORPAY_KEY_ID,
+  toDanMeetingType,
+  sendJson,
+  readJsonBody,
+  callAppsScript
+} = require('./_lib/config');
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') {
@@ -20,60 +27,85 @@ module.exports = async function handler(req, res) {
 
     const amountInr = PRICING_INR[mode];
     const amountPaise = amountInr * 100;
-    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keyId = process.env.RAZORPAY_KEY_ID || DEFAULT_RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
 
-    if (!keyId || !keySecret) {
+    // 1. Direct Razorpay REST API if secret is configured in Vercel Env
+    if (keyId && keySecret) {
+      const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+      const receipt = `smc_${mode}_${Date.now()}`.slice(0, 40);
+
+      const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: {
+          Authorization: `Basic ${auth}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          amount: amountPaise,
+          currency: 'INR',
+          receipt,
+          notes: {
+            mode,
+            mentor: 'Raushan Kumar',
+            source: 'startupmentor.club',
+            founder_name: String(body.name || '').slice(0, 120),
+            founder_email: String(body.email || '').slice(0, 120)
+          }
+        })
+      });
+
+      const rzpData = await rzpRes.json();
+      if (!rzpRes.ok || !rzpData.id) {
+        console.error('Razorpay order creation failed:', rzpData);
+        return sendJson(res, 502, {
+          error: rzpData.error?.description || 'Failed to create Razorpay order'
+        });
+      }
+
       return sendJson(res, 200, {
-        demo: true,
-        orderId: `demo_order_${Date.now()}`,
-        amount: amountPaise,
+        demo: false,
+        provider: 'razorpay_direct',
+        orderId: rzpData.id,
+        amount: rzpData.amount,
         amountInr,
-        currency: 'INR',
-        keyId: null,
-        mode,
-        message: 'Razorpay environment variables are not configured on this deployment.'
+        currency: rzpData.currency || 'INR',
+        keyId,
+        mode
       });
     }
 
-    const auth = Buffer.from(`${keyId}:${keySecret}`).toString('base64');
-    const receipt = `smc_${mode}_${Date.now()}`.slice(0, 40);
-
-    const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${auth}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        amount: amountPaise,
-        currency: 'INR',
-        receipt,
-        notes: {
-          mode,
-          mentor: 'Raushan Kumar',
-          source: 'startupmentor.club',
-          founder_name: String(body.name || '').slice(0, 120),
-          founder_email: String(body.email || '').slice(0, 120)
-        }
-      })
+    // 2. Delegate to Google Apps Script backend (DAN / startupmentor.club Web App)
+    const gasRes = await callAppsScript({
+      action: 'meeting_create_order',
+      meetingType: toDanMeetingType(mode),
+      hp_website: '',
+      source: 'startupmentor.club'
     });
 
-    const rzpData = await rzpRes.json();
-    if (!rzpRes.ok || !rzpData.id) {
-      console.error('Razorpay order creation failed:', rzpData);
-      return sendJson(res, 502, {
-        error: rzpData.error?.description || 'Failed to create Razorpay order'
+    if (gasRes && gasRes.success && gasRes.orderId && gasRes.keyId) {
+      return sendJson(res, 200, {
+        demo: false,
+        provider: 'google_apps_script',
+        bookingId: gasRes.bookingId || null,
+        orderId: gasRes.orderId,
+        amount: gasRes.amount || amountPaise,
+        amountInr: gasRes.amountInr || amountInr,
+        currency: gasRes.currency || 'INR',
+        keyId: gasRes.keyId,
+        mode
       });
     }
 
+    // 3. Key-only fallback (matches DAN meeting.html resilience if GAS times out)
     return sendJson(res, 200, {
       demo: false,
-      orderId: rzpData.id,
-      amount: rzpData.amount,
+      provider: 'key_only_fallback',
+      orderId: null,
+      amount: amountPaise,
       amountInr,
-      currency: rzpData.currency || 'INR',
-      keyId,
+      currency: 'INR',
+      keyId: DEFAULT_RAZORPAY_KEY_ID,
       mode
     });
   } catch (err) {

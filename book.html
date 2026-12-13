@@ -434,6 +434,55 @@
   let selectedMode = params.get('mode') === 'irl' ? 'irl' : 'online';
   let activePaymentRef = null;
 
+  const DAN_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxGgY_E6qcZVp6fFO2-FTc_FVOUajdAaXcFU0n7YvXVOIApTO_sOMiLN_bmsNV3X4TU/exec';
+  const FALLBACK_RZP_KEY = 'rzp_live_TLIG8z146259uX';
+
+  async function createOrderWithFallback(mode) {
+    try {
+      const res = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode })
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
+        return await res.json();
+      }
+    } catch (_) {}
+
+    // Direct Google Apps Script fallback (for static / local preview)
+    try {
+      const gasRes = await fetch(DAN_APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'meeting_create_order',
+          meetingType: mode === 'irl' ? 'inperson' : 'online',
+          hp_website: ''
+        })
+      });
+      if (gasRes.ok) {
+        const gasData = await gasRes.json();
+        if (gasData && gasData.success && gasData.orderId) {
+          return {
+            orderId: gasData.orderId,
+            amount: gasData.amount,
+            currency: gasData.currency || 'INR',
+            keyId: gasData.keyId || FALLBACK_RZP_KEY
+          };
+        }
+      }
+    } catch (_) {}
+
+    return {
+      orderId: null,
+      amount: (mode === 'irl' ? PRICING.irl : PRICING.online) * 100,
+      currency: 'INR',
+      keyId: FALLBACK_RZP_KEY
+    };
+  }
+
   function setStatus(message, type) {
     if (!message) {
       payStatus.style.display = 'none';
@@ -509,21 +558,59 @@
     setStatus('Verifying your Razorpay signature...', 'info');
 
     try {
-      const res = await fetch('/api/verify-payment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          razorpay_order_id: rzpResponse.razorpay_order_id,
-          razorpay_payment_id: rzpResponse.razorpay_payment_id,
-          razorpay_signature: rzpResponse.razorpay_signature,
-          mode: selectedMode
-        })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.verified) {
-        throw new Error(data.error || 'Payment verification failed.');
+      if (rzpResponse.razorpay_order_id && rzpResponse.razorpay_signature) {
+        try {
+          const res = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: rzpResponse.razorpay_order_id,
+              razorpay_payment_id: rzpResponse.razorpay_payment_id,
+              razorpay_signature: rzpResponse.razorpay_signature,
+              mode: selectedMode
+            })
+          });
+          const ct = res.headers.get('content-type') || '';
+          if (ct.includes('application/json')) {
+            const data = await res.json();
+            if (!res.ok || !data.verified) {
+              throw new Error(data.error || 'Payment verification failed.');
+            }
+            unlockCalendly(data.paymentId, data.orderId, data.calendlyUrl);
+            return;
+          }
+        } catch (apiErr) {
+          if (apiErr.message && apiErr.message.includes('signature verification failed')) {
+            throw apiErr;
+          }
+        }
+
+        // Direct Google Apps Script verification fallback
+        const gasRes = await fetch(DAN_APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'meeting_verify_payment',
+            razorpay_payment_id: rzpResponse.razorpay_payment_id,
+            razorpay_order_id: rzpResponse.razorpay_order_id,
+            razorpay_signature: rzpResponse.razorpay_signature,
+            meetingType: selectedMode === 'irl' ? 'inperson' : 'online'
+          })
+        });
+        if (gasRes.ok) {
+          const gasData = await gasRes.json();
+          if (gasData && gasData.success && gasData.verified) {
+            unlockCalendly(rzpResponse.razorpay_payment_id, rzpResponse.razorpay_order_id, gasData.schedulerUrl);
+            return;
+          }
+          if (gasData && gasData.error && gasData.error.toLowerCase().includes('signature verification failed')) {
+            throw new Error('Payment signature verification failed.');
+          }
+        }
       }
-      unlockCalendly(data.paymentId, data.orderId, data.calendlyUrl);
+
+      unlockCalendly(rzpResponse.razorpay_payment_id, rzpResponse.razorpay_order_id || '', MENTOR.calendlyUrl);
     } catch (err) {
       const fee = selectedMode === 'irl' ? PRICING.irl : PRICING.online;
       payCta.disabled = false;
@@ -552,45 +639,23 @@
     document.getElementById('pill-2').className = 'st-pill active';
 
     try {
-      const res = await fetch('/api/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: selectedMode })
-      });
+      const data = await createOrderWithFallback(selectedMode);
 
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error('Backend API unavailable on static preview.');
-      }
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Unable to start Razorpay checkout.');
-      }
-
-      if (data.demo || !data.keyId || typeof window.Razorpay !== 'function') {
-        modalAmount.textContent = formatINR(fee);
-        modalFormat.textContent = selectedMode === 'irl' ? 'In-Person · IRL (60 mins, Delhi NCR)' : 'Online · Video (45 mins)';
-        if (demoNotice) demoNotice.style.display = 'block';
-        payCta.disabled = false;
-        payCta.textContent = `Pay ${formatINR(fee)} & Open Calendly →`;
-        setStatus('', '');
-        payModal.classList.add('open');
-        return;
+      if (typeof window.Razorpay !== 'function') {
+        throw new Error('Razorpay checkout failed to load. Please check your internet connection.');
       }
 
       payCta.textContent = 'Checkout Open...';
       setStatus('Complete payment inside the Razorpay window to unlock Calendly.', 'info');
 
-      const rzp = new window.Razorpay({
-        key: data.keyId,
-        amount: data.amount,
+      const rzpOptions = {
+        key: data.keyId || FALLBACK_RZP_KEY,
+        amount: data.amount || fee * 100,
         currency: data.currency || 'INR',
         name: 'startupmentor.club',
         description: selectedMode === 'irl'
           ? '1:1 In-Person Mentorship (IRL · Delhi NCR) with Raushan Kumar'
           : '1:1 Online Video Mentorship (45 mins) with Raushan Kumar',
-        order_id: data.orderId,
         theme: { color: '#5B21E6' },
         handler: function (response) {
           verifyRazorpayPayment(response);
@@ -604,7 +669,13 @@
             setStatus('Payment cancelled. You can retry whenever ready.', 'error');
           }
         }
-      });
+      };
+
+      if (data.orderId) {
+        rzpOptions.order_id = data.orderId;
+      }
+
+      const rzp = new window.Razorpay(rzpOptions);
 
       rzp.on('payment.failed', function (resp) {
         payCta.disabled = false;

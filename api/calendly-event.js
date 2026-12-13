@@ -1,4 +1,4 @@
-const { sendJson, readJsonBody, notifyBookingWebhook } = require('./_lib/config');
+const { sendJson, readJsonBody, callAppsScript, notifyBookingWebhook } = require('./_lib/config');
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') {
@@ -13,13 +13,22 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = await readJsonBody(req);
-    await notifyBookingWebhook('calendly_scheduled', {
+    const eventPayload = {
       mode: body.mode || 'online',
       paymentId: body.paymentId || '',
       orderId: body.orderId || '',
       eventUri: body.eventUri || '',
       inviteeUri: body.inviteeUri || ''
-    });
+    };
+
+    await Promise.all([
+      notifyBookingWebhook('calendly_scheduled', eventPayload),
+      callAppsScript({
+        action: 'calendly_scheduled',
+        source: 'startupmentor.club',
+        ...eventPayload
+      }).catch(() => null)
+    ]);
 
     return sendJson(res, 200, { ok: true, recorded: true });
   } catch (err) {
