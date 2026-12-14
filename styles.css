@@ -2525,15 +2525,17 @@ main > .page-hero:first-child {
     margin-bottom: 0.9rem;
   }
 
-  .msheet .mc {
+  .msheet .msheet-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
+    gap: 0.45rem 1.25rem;
     font-size: 0.86rem;
     color: #D7CFF0;
+    background: transparent;
+    border: 0;
   }
 
-  .msheet .mc a {
+  .msheet .msheet-links a {
     color: #E7E0FF;
     text-decoration: none;
     border-bottom: 1px solid rgba(167, 139, 250, 0.4);

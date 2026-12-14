@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '<img src="assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">' +
       '</div>' +
       '<a class="btn" href="book.html">Book a 1:1 session →</a>' +
-      '<div class="mc">' +
+      '<div class="msheet-links">' +
         '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
         '<a href="mentors.html">Raushan Kumar</a>' +
         '<a href="about.html#dan">Delhi Angel Network</a>' +
