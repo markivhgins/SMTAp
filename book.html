@@ -11,7 +11,7 @@
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="theme-color" content="#5B21E6">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <style>
     .mentor-banner {
       display: flex;
@@ -191,35 +191,20 @@
 </head>
 <body>
 
-<div class="top-bar">
-  <span>Founder venture of <strong>Delhi Angel Network</strong></span>
-  <span class="hide-mob">·</span>
-  <span class="hide-mob">1:1 Advisory with Raushan Kumar</span>
-  <a href="mentors.html">The Mentor</a>
-</div>
-
-<header class="nav">
+<header class="top">
   <div class="wrap">
     <a class="logo" href="index.html"><span class="mk"></span>startupmentor.club</a>
-    <nav class="links" aria-label="Main">
+    <nav id="nav" class="track" aria-label="Main">
+      <span class="ind"></span>
       <a href="index.html">Home</a>
       <a href="mentors.html">The Mentor</a>
-      <a href="book.html" class="active">Book a meeting</a>
-      <a href="programme.html">Programme</a>
+      <a href="programme.html">12-Week Plan</a>
       <a href="about.html">About &amp; FAQ</a>
     </nav>
-    <div class="nav-acts">
-      <a class="btn sm hide-sm" href="mentors.html">Meet Raushan</a>
-      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
-    </div>
+    <a class="btn sm bm" href="mentors.html">Meet Raushan</a>
+    <button id="nav-toggle" class="menu-btn" type="button" aria-expanded="false" aria-controls="msheet" aria-label="Menu"><span></span></button>
   </div>
-  <div id="mobile-menu" class="mobile-menu">
-    <a href="index.html">Home</a>
-    <a href="mentors.html">The Mentor</a>
-    <a href="book.html">Book a meeting</a>
-    <a href="programme.html">Programme</a>
-    <a href="about.html">About &amp; FAQ</a>
-  </div>
+  <div id="prog"></div>
 </header>
 
 <main>
