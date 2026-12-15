@@ -103,29 +103,42 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Sliding Indicator on Desktop Nav (.track .ind)
   if (nav) {
     const ind = nav.querySelector('.ind');
-    const links = Array.from(nav.querySelectorAll('a'));
-    const activeLink = nav.querySelector('[aria-current="page"]') || links[0];
+    const topLinks = Array.from(nav.children).map(el => el.classList.contains('nav-dd') ? el.querySelector(':scope > a') : (el.tagName === 'A' ? el : null)).filter(Boolean);
+    const activeLink = topLinks.find(a => a.hasAttribute('aria-current')) || topLinks[0];
 
     function moveInd(target) {
       if (!ind) return;
-      links.forEach(a => a.classList.toggle('on', a === target));
+      topLinks.forEach(a => a.classList.toggle('on', a === target));
       if (!target || mq.matches) {
         ind.style.opacity = '0';
         return;
       }
+      const left = target.parentElement.classList.contains('nav-dd') ? target.parentElement.offsetLeft : target.offsetLeft;
       ind.style.opacity = '1';
       ind.style.width = target.offsetWidth + 'px';
-      ind.style.transform = 'translateX(' + target.offsetLeft + 'px)';
+      ind.style.transform = 'translateX(' + left + 'px)';
     }
 
     nav.addEventListener('pointerover', (e) => {
+      const dd = e.target.closest('.nav-dd');
+      if (dd) {
+        const trigger = dd.querySelector(':scope > a');
+        if (trigger) moveInd(trigger);
+        return;
+      }
       const a = e.target.closest('a');
-      if (a) moveInd(a);
+      if (a && topLinks.includes(a)) moveInd(a);
     });
     nav.addEventListener('pointerleave', () => moveInd(activeLink));
     nav.addEventListener('focusin', (e) => {
+      const dd = e.target.closest('.nav-dd');
+      if (dd) {
+        const trigger = dd.querySelector(':scope > a');
+        if (trigger) moveInd(trigger);
+        return;
+      }
       const a = e.target.closest('a');
-      if (a) moveInd(a);
+      if (a && topLinks.includes(a)) moveInd(a);
     });
     moveInd(activeLink);
     window.addEventListener('resize', () => moveInd(activeLink));
@@ -146,18 +159,34 @@ document.addEventListener('DOMContentLoaded', () => {
   sheet.setAttribute('role', 'dialog');
   sheet.setAttribute('aria-label', 'Navigation Menu');
 
+  const isServicePage = loc === 'services.html' || loc === 'programme.html' || loc.startsWith('service-');
   const navItems = [
     { href: 'index.html', label: 'Home', active: isHome },
     { href: 'mentors.html', label: 'The Mentor', active: loc === 'mentors.html' },
-    { href: 'programme.html', label: '12-Week Plan', active: loc === 'programme.html' },
-    { href: 'about.html', label: 'About & FAQ', active: loc === 'about.html' },
-    { href: 'book.html', label: 'Book a Meeting', active: loc === 'book.html' }
+    {
+      href: 'services.html',
+      label: 'Services',
+      active: isServicePage,
+      sub: [
+        { href: 'programme.html', label: '12-Week Plan' },
+        { href: 'service-fundraising.html', label: 'Fundraising' },
+        { href: 'service-pitch-deck.html', label: 'Pitch Deck' },
+        { href: 'service-gtm.html', label: 'GTM & Growth' },
+        { href: 'service-product.html', label: 'MVP & Product' }
+      ]
+    },
+    { href: 'about.html', label: 'About', active: loc === 'about.html' },
+    { href: 'contact.html', label: 'Contact', active: loc === 'contact.html' }
   ];
 
   sheet.innerHTML =
     '<ol>' +
       navItems.map(item =>
-        `<li><a href="${item.href}"${item.active ? ' aria-current="page"' : ''}>${item.label}</a></li>`
+        `<li><a href="${item.href}"${item.active ? ' aria-current="page"' : ''}>${item.label}</a>${
+          item.sub
+            ? '<div class="msheet-sub">' + item.sub.map(s => `<a href="${s.href}">${s.label}</a>`).join('') + '</div>'
+            : ''
+        }</li>`
       ).join('') +
     '</ol>' +
     '<div class="mf">' +
@@ -169,10 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
       '<a class="btn" href="book.html">Book a 1:1 session →</a>' +
       '<div class="msheet-links">' +
         '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
-        '<a href="mentors.html">Raushan Kumar</a>' +
+        '<a href="privacy-policy.html">Privacy Policy</a>' +
         '<a href="about.html#dan">Delhi Angel Network</a>' +
       '</div>' +
-      '<p class="ma">startupmentor.club · A Delhi Angel Network Founder Venture</p>' +
+      '<p class="ma">Startup Mentor Club · A Delhi Angel Network Founder Venture</p>' +
     '</div>';
 
   document.body.appendChild(sheet);
@@ -212,8 +241,8 @@ document.addEventListener('DOMContentLoaded', () => {
     `<a href="${isHome ? '#top' : 'index.html'}" class="${isHome ? 'on' : ''}" data-dock="home"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.home}</svg>Home</a>` +
     `<a href="mentors.html" class="${loc === 'mentors.html' ? 'on' : ''}" data-dock="mentor"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.mentor}</svg>Mentor</a>` +
     `<a href="book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>Book 1:1</em></a>` +
-    `<a href="programme.html" class="${loc === 'programme.html' ? 'on' : ''}" data-dock="plan"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.plan}</svg>Plan</a>` +
-    `<a href="about.html" class="${loc === 'about.html' ? 'on' : ''}" data-dock="about"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.about}</svg>About</a>`;
+    `<a href="services.html" class="${isServicePage ? 'on' : ''}" data-dock="services"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.plan}</svg>Services</a>` +
+    `<a href="contact.html" class="${loc === 'contact.html' ? 'on' : ''}" data-dock="contact"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.about}</svg>Contact</a>`;
   document.body.appendChild(dock);
 
   dock.addEventListener('click', (e) => {

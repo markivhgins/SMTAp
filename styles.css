@@ -2279,6 +2279,127 @@ header.top nav.track a[aria-current="page"] {
   font-weight: 600;
 }
 
+/* Services Dropdown Menu inside Floating Track */
+header.top nav.track .nav-dd {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+header.top nav.track .nav-dd > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+header.top nav.track .nav-dd > a .chev {
+  font-size: 0.7rem;
+  transition: transform 0.25s var(--ease);
+}
+
+header.top nav.track .nav-dd:hover > a .chev,
+header.top nav.track .nav-dd:focus-within > a .chev {
+  transform: rotate(180deg);
+}
+
+header.top nav.track .nav-dd-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.97);
+  min-width: 270px;
+  padding: 0.55rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1.5px solid rgba(91, 33, 230, 0.18);
+  box-shadow: 0 24px 48px -14px rgba(17, 16, 21, 0.26), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s var(--ease), visibility 0s 0.22s;
+  z-index: 120;
+  display: grid;
+  gap: 0.2rem;
+}
+
+header.top nav.track .nav-dd-menu::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+header.top nav.track .nav-dd:hover .nav-dd-menu,
+header.top nav.track .nav-dd:focus-within .nav-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+  transition: opacity 0.22s ease, transform 0.28s var(--ease), visibility 0s;
+}
+
+header.top nav.track .nav-dd-menu a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--black);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+header.top nav.track .nav-dd-menu a strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--black);
+}
+
+header.top nav.track .nav-dd-menu a span {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+header.top nav.track .nav-dd-menu a:hover {
+  background: var(--purple-soft);
+  transform: translateX(3px);
+}
+
+header.top nav.track .nav-dd-menu a:hover strong {
+  color: var(--purple);
+}
+
+/* Mobile Sheet Nested Services Links */
+.msheet-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 0 0.85rem 2.65rem;
+}
+
+.msheet-sub a {
+  font: 500 0.78rem var(--body) !important;
+  padding: 0.34rem 0.7rem !important;
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  color: #E7E0FF !important;
+  text-decoration: none;
+}
+
+.msheet-sub a::before {
+  display: none !important;
+}
+
+.msheet-sub a:active {
+  background: var(--purple);
+}
+
 header.top .bm {
   margin-left: 0.25rem;
   padding: 0.74rem 1.25rem;
