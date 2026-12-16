@@ -17,34 +17,52 @@ const MENTOR = {
 
 const FOCUS_AREAS = [
   {
-    tag: 'PITCH DECK',
-    title: 'Pitch Deck Architecture & Teardown',
-    desc: 'Turn 18 crowded slides into a sharp 9–12 slide investor narrative covering problem, wedge, traction, and ask.',
-    href: 'service-pitch-deck.html'
+    tag: '01 · MENTORSHIP',
+    title: 'Startup Mentorship',
+    desc: 'One-to-one mentorship, founder guidance, idea validation and business strategy.',
+    href: 'service-startup-mentorship.html'
   },
   {
-    tag: 'FINANCIAL MODEL',
-    title: 'Financial Model & Unit Economics',
-    desc: 'Build a 3-to-5 year P&L, CAC/LTV cohort math, burn rate, runway, and defensible valuation schedule.',
-    href: 'service-financial-model.html'
+    tag: '02 · ADVISORY',
+    title: 'Business Advisory',
+    desc: 'Business plans, feasibility studies, financial modelling and company valuation.',
+    href: 'service-business-advisory.html'
   },
   {
-    tag: 'FUNDRAISING',
-    title: 'Fundraising & Valuation Strategy',
-    desc: 'Structure your angel or seed round, cap table, SAFE/SPV terms, and warm investor pipeline.',
-    href: 'service-fundraising.html'
+    tag: '03 · REGISTRATION',
+    title: 'Startup Registration',
+    desc: 'Company incorporation, DPIIT recognition assistance, MSME and compliance support.',
+    href: 'service-startup-registration.html'
   },
   {
-    tag: 'GTM & GROWTH',
-    title: 'Go-To-Market & First 100 Customers',
-    desc: 'Lock in your ICP, anchor pricing tiers, and two repeatable acquisition channels for early revenue.',
-    href: 'service-gtm.html'
+    tag: '04 · FUNDING',
+    title: 'Funding & Investor Readiness',
+    desc: 'Pitch deck development, fundraising strategy and investor connect.',
+    href: 'service-funding-readiness.html'
   },
   {
-    tag: 'PRODUCT & MVP',
-    title: 'MVP Scope & Product Execution',
-    desc: 'Cut backlog bloat, ship a lean V1 in weeks, and fix Day-1 activation and retention loops.',
-    href: 'service-product.html'
+    tag: '05 · GROWTH',
+    title: 'Marketing & Business Growth',
+    desc: 'Branding, digital marketing, lead generation and go-to-market strategy.',
+    href: 'service-marketing-growth.html'
+  },
+  {
+    tag: '06 · TECH & AI',
+    title: 'Technology Solutions',
+    desc: 'Website development, mobile applications and AI-powered business solutions.',
+    href: 'service-technology-solutions.html'
+  },
+  {
+    tag: '07 · LEADERSHIP',
+    title: 'Founder Development',
+    desc: 'Founder grooming, leadership development, expert sessions and networking.',
+    href: 'service-founder-development.html'
+  },
+  {
+    tag: '08 · COMMUNITY',
+    title: 'Startup Community',
+    desc: 'Connecting entrepreneurs, mentors, experts, industry professionals and ecosystem partners.',
+    href: 'service-startup-community.html'
   }
 ];
 
@@ -181,11 +199,14 @@ document.addEventListener('DOMContentLoaded', () => {
       label: 'Services',
       active: isServicePage,
       sub: [
-        { href: 'service-pitch-deck.html', label: 'Pitch Deck' },
-        { href: 'service-financial-model.html', label: 'Financial Model' },
-        { href: 'service-fundraising.html', label: 'Fundraising' },
-        { href: 'service-gtm.html', label: 'GTM & Growth' },
-        { href: 'service-product.html', label: 'MVP & Product' }
+        { href: 'service-startup-mentorship.html', label: 'Startup Mentorship' },
+        { href: 'service-business-advisory.html', label: 'Business Advisory' },
+        { href: 'service-startup-registration.html', label: 'Startup Registration' },
+        { href: 'service-funding-readiness.html', label: 'Funding & Investor' },
+        { href: 'service-marketing-growth.html', label: 'Marketing & Growth' },
+        { href: 'service-technology-solutions.html', label: 'Tech & AI' },
+        { href: 'service-founder-development.html', label: 'Founder Dev' },
+        { href: 'service-startup-community.html', label: 'Community' }
       ]
     },
     { href: 'about.html', label: 'About', active: loc === 'about.html' },
@@ -214,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '<a href="privacy-policy.html">Privacy Policy</a>' +
         '<a href="about.html#dan">Delhi Angel Network</a>' +
       '</div>' +
-      '<p class="ma">Startup Mentor Club · A Delhi Angel Network Founder Venture</p>' +
+      '<p class="ma">Startup Mentor Club · Operated by PUNPUN Services LLP</p>' +
     '</div>';
 
   document.body.appendChild(sheet);

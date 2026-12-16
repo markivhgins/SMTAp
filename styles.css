@@ -240,10 +240,19 @@ header.nav {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  font: 700 1.25rem/1 var(--disp);
-  letter-spacing: -0.03em;
+  font: 700 1.2rem/1 var(--disp);
+  letter-spacing: -0.025em;
   text-decoration: none;
   color: var(--black);
+}
+
+.logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
 }
 
 .mk {
@@ -2307,8 +2316,8 @@ header.top nav.track .nav-dd-menu {
   top: calc(100% + 12px);
   left: 50%;
   transform: translateX(-50%) translateY(8px) scale(0.97);
-  min-width: 270px;
-  padding: 0.55rem;
+  min-width: 540px;
+  padding: 0.65rem;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.98);
   border: 1.5px solid rgba(91, 33, 230, 0.18);
@@ -2321,7 +2330,14 @@ header.top nav.track .nav-dd-menu {
   transition: opacity 0.22s ease, transform 0.28s var(--ease), visibility 0s 0.22s;
   z-index: 120;
   display: grid;
-  gap: 0.2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem;
+}
+
+header.top nav.track .nav-dd-menu .dd-all {
+  grid-column: 1 / -1;
+  background: var(--purple-soft);
+  border: 1px solid var(--purple-border);
 }
 
 header.top nav.track .nav-dd-menu::before {
@@ -3003,41 +3019,20 @@ main > .page-hero:first-child {
   }
 }
 
-/* Balanced 3+2 Bento for 5 Homepage Focus Areas */
+/* Balanced 4x2 Grid for 8 Homepage Services */
 #home-focus-areas.mentor-grid {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
-#home-focus-areas.mentor-grid > .mc {
-  grid-column: span 2;
-}
-
-#home-focus-areas.mentor-grid > .mc:nth-child(4),
-#home-focus-areas.mentor-grid > .mc:nth-child(5) {
-  grid-column: span 3;
-}
-
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   #home-focus-areas.mentor-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  #home-focus-areas.mentor-grid > .mc,
-  #home-focus-areas.mentor-grid > .mc:nth-child(4) {
-    grid-column: span 1;
-  }
-  #home-focus-areas.mentor-grid > .mc:nth-child(5) {
-    grid-column: span 2;
   }
 }
 
 @media (max-width: 640px) {
   #home-focus-areas.mentor-grid {
     grid-template-columns: 1fr;
-  }
-  #home-focus-areas.mentor-grid > .mc,
-  #home-focus-areas.mentor-grid > .mc:nth-child(4),
-  #home-focus-areas.mentor-grid > .mc:nth-child(5) {
-    grid-column: span 1;
   }
 }
 
