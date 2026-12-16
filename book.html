@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <meta name="theme-color" content="#5B21E6">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <meta name="theme-color" content="#047857">
+  <link rel="stylesheet" href="styles.css?v=14">
   <style>
     .mentor-banner {
       display: flex;
@@ -280,7 +280,7 @@
         <aside class="summary-card" aria-label="Booking summary">
           <div class="summary-head">
             <strong style="font-family:var(--disp); font-size:0.95rem;">ADVISORY PASS</strong>
-            <span class="mono" style="color:#D7C7FF; font-size:0.74rem;" id="sum-badge">ONLINE · VIDEO</span>
+            <span class="mono" style="color:#A7F3D0; font-size:0.74rem;" id="sum-badge">ONLINE · VIDEO</span>
           </div>
           <div class="summary-body">
             <div class="summary-row"><span>Mentor</span><strong>Raushan Kumar</strong></div>
@@ -307,7 +307,7 @@
         <div class="calendly-frame">
           <div class="calendly-chrome">
             <div class="chrome-dots"><span></span><span></span><span></span></div>
-            <span class="mono" style="color:#D7C7FF; font-size:0.72rem;">STARTUPMENTOR.CLUB · SECURE CALENDLY SCHEDULER</span>
+            <span class="mono" style="color:#A7F3D0; font-size:0.72rem;">STARTUPMENTOR.CLUB · SECURE CALENDLY SCHEDULER</span>
             <span style="width:36px;"></span>
           </div>
           <div class="verified-strip">
@@ -362,7 +362,7 @@
       <div style="font-size:0.86rem; color:var(--ink-soft);">
         Format: <strong style="color:var(--black);" id="modal-format">Online · Video (45 mins)</strong>
       </div>
-      <div id="demo-notice" style="display:none; font-size:0.76rem; color:#5B21E6; background:#F3EEFF; border:1px solid #C8B4FF; border-radius:10px; padding:0.55rem 0.75rem; line-height:1.4;">
+      <div id="demo-notice" style="display:none; font-size:0.76rem; color:#047857; background:#ECFDF5; border:1px solid #6EE7B7; border-radius:10px; padding:0.55rem 0.75rem; line-height:1.4;">
         Preview checkout active (add <code>RAZORPAY_KEY_ID</code> &amp; <code>RAZORPAY_KEY_SECRET</code> in Vercel Environment Variables to switch to live Razorpay).
       </div>
       <div style="display:grid; gap:0.55rem;">
@@ -500,9 +500,9 @@
       payStatus.style.color = '#991B1B';
       payStatus.style.border = '1px solid #FECACA';
     } else if (type === 'success') {
-      payStatus.style.background = '#F3EEFF';
-      payStatus.style.color = '#4C1D95';
-      payStatus.style.border = '1px solid #C8B4FF';
+      payStatus.style.background = '#ECFDF5';
+      payStatus.style.color = '#064E3B';
+      payStatus.style.border = '1px solid #6EE7B7';
     } else {
       payStatus.style.background = '#F5F4F8';
       payStatus.style.color = '#3A3548';
@@ -660,7 +660,7 @@
         description: selectedMode === 'irl'
           ? 'One:One In-Person Mentorship (In-Person · Delhi NCR) with Raushan Kumar'
           : 'One:One Online Video Mentorship (45 mins) with Raushan Kumar',
-        theme: { color: '#5B21E6' },
+        theme: { color: '#047857' },
         handler: function (response) {
           verifyRazorpayPayment(response);
         },
