@@ -775,11 +775,13 @@ header.nav {
 }
 
 .how-step p {
-  margin: 0.55rem 0 0;
-  opacity: 0.72;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
   color: var(--ink-soft);
   font-size: 0.98rem;
-  transition: opacity 0.35s ease;
+  transition: max-height 0.4s var(--ease), opacity 0.35s ease, margin-top 0.35s ease;
 }
 
 .how-step.active {
@@ -791,6 +793,8 @@ header.nav {
 }
 
 .how-step.active p {
+  margin-top: 0.65rem;
+  max-height: 240px;
   opacity: 1;
 }
 
