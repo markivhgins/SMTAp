@@ -8,33 +8,43 @@ const PRICING = {
 const MENTOR = {
   id: 'raushan-kumar',
   name: 'Raushan Kumar',
-  role: 'Founder, Delhi Angel Network · Mentor @ Startup India',
-  stats: '1,500+ Founders Guided · 3,500+ Sessions',
-  bio: 'Angel syndication lead and venture builder. Advises early-stage founders on seed rounds, pitch structure, pricing, and investor readiness.',
+  role: 'Startup Mentor · Founder, Delhi Angel Network · Startup India, IIT Delhi, IIM & NASSCOM Mentor',
+  stats: '1,500+ Founders Guided · 3,500+ One:One Sessions',
+  bio: 'Angel syndication lead and ecosystem mentor across Startup India, IIT Delhi, IIMs, NASSCOM, DTU, and Amity. Advises founders from day-one idea to IPO readiness.',
   photo: 'assets/raushan-speaking.jpg',
   calendlyUrl: 'https://calendly.com/delhiangelnetwork/meeting-with-mr-raushan-kumar-by-delhi-angel-network?hide_event_type_details=1&hide_gdpr_banner=1'
 };
 
 const FOCUS_AREAS = [
   {
-    tag: 'FUNDRAISING',
-    title: 'Seed Rounds & Angel Syndicates',
-    desc: 'Structure your round, valuation, and cap table before pitching Delhi Angel Network or early-stage syndicates.'
+    tag: 'PITCH DECK',
+    title: 'Pitch Deck Architecture & Teardown',
+    desc: 'Turn 18 crowded slides into a sharp 9–12 slide investor narrative covering problem, wedge, traction, and ask.',
+    href: 'service-pitch-deck.html'
   },
   {
-    tag: 'PITCH & DECK',
-    title: 'Narrative & Deck Teardown',
-    desc: 'Cut fluff, sharpen your problem-solution arc, and fix the financial slides investors scrutinize first.'
+    tag: 'FINANCIAL MODEL',
+    title: 'Financial Model & Unit Economics',
+    desc: 'Build a 3-to-5 year P&L, CAC/LTV cohort math, burn rate, runway, and defensible valuation schedule.',
+    href: 'service-financial-model.html'
+  },
+  {
+    tag: 'FUNDRAISING',
+    title: 'Fundraising & Valuation Strategy',
+    desc: 'Structure your angel or seed round, cap table, SAFE/SPV terms, and warm investor pipeline.',
+    href: 'service-fundraising.html'
   },
   {
     tag: 'GTM & GROWTH',
-    title: 'First 100 Customers & Pricing',
-    desc: 'Pressure-test your acquisition channels, B2B/D2C unit economics, and early revenue experiments.'
+    title: 'Go-To-Market & First 100 Customers',
+    desc: 'Lock in your ICP, anchor pricing tiers, and two repeatable acquisition channels for early revenue.',
+    href: 'service-gtm.html'
   },
   {
-    tag: 'PRODUCT & AI',
-    title: 'MVP Scope & Execution',
-    desc: 'Decide what to ship first, what to cut from your roadmap, and how to validate willingness to pay.'
+    tag: 'PRODUCT & MVP',
+    title: 'MVP Scope & Product Execution',
+    desc: 'Cut backlog bloat, ship a lean V1 in weeks, and fix Day-1 activation and retention loops.',
+    href: 'service-product.html'
   }
 ];
 
@@ -75,13 +85,16 @@ function renderFocusAreas(containerId) {
     <article class="mc anim-card" style="--stagger:${idx * 75}ms;">
       <div class="mc-top" style="border-bottom:1px solid var(--rule); padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center;">
         <span class="mc-tag" style="position:static;">${area.tag}</span>
-        <span class="mono" style="color:var(--ink-soft); font-size:0.72rem;">1:1 SESSION</span>
+        <span class="mono" style="color:var(--ink-soft); font-size:0.72rem;">ONE:ONE SESSION</span>
       </div>
       <div class="mc-body">
         <h3>${area.title}</h3>
         <div class="mc-role">With Raushan Kumar</div>
         <p class="mc-bio">${area.desc}</p>
-        <a class="btn sm" href="book.html?topic=${encodeURIComponent(area.title)}">Book a meeting →</a>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <a class="btn sm" href="book.html?topic=${encodeURIComponent(area.title)}">Book One:One →</a>
+          <a class="btn sm out" href="${area.href || 'services.html'}">Details</a>
+        </div>
       </div>
     </article>
   `).join('');
@@ -168,9 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
       label: 'Services',
       active: isServicePage,
       sub: [
-        { href: 'programme.html', label: '12-Week Plan' },
-        { href: 'service-fundraising.html', label: 'Fundraising' },
         { href: 'service-pitch-deck.html', label: 'Pitch Deck' },
+        { href: 'service-financial-model.html', label: 'Financial Model' },
+        { href: 'service-fundraising.html', label: 'Fundraising' },
         { href: 'service-gtm.html', label: 'GTM & Growth' },
         { href: 'service-product.html', label: 'MVP & Product' }
       ]
@@ -191,11 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
     '</ol>' +
     '<div class="mf">' +
       '<div class="mph">' +
-        '<img src="assets/about2.jpg" alt="1:1 mentorship session" loading="lazy">' +
+        '<img src="assets/about2.jpg" alt="One:One mentorship session" loading="lazy">' +
         '<img src="assets/amity.jpg" alt="Founder workshop" loading="lazy">' +
         '<img src="assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">' +
       '</div>' +
-      '<a class="btn" href="book.html">Book a 1:1 session →</a>' +
+      '<a class="btn" href="book.html">Book a One:One session →</a>' +
       '<div class="msheet-links">' +
         '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
         '<a href="privacy-policy.html">Privacy Policy</a>' +
@@ -240,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   dock.innerHTML =
     `<a href="${isHome ? '#top' : 'index.html'}" class="${isHome ? 'on' : ''}" data-dock="home"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.home}</svg>Home</a>` +
     `<a href="mentors.html" class="${loc === 'mentors.html' ? 'on' : ''}" data-dock="mentor"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.mentor}</svg>Mentor</a>` +
-    `<a href="book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>Book 1:1</em></a>` +
+    `<a href="book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>One:One</em></a>` +
     `<a href="services.html" class="${isServicePage ? 'on' : ''}" data-dock="services"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.plan}</svg>Services</a>` +
     `<a href="contact.html" class="${loc === 'contact.html' ? 'on' : ''}" data-dock="contact"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.about}</svg>Contact</a>`;
   document.body.appendChild(dock);
