@@ -3063,6 +3063,13 @@ main > .page-hero:first-child {
   margin-top: 0;
 }
 
+.hero-mode-line {
+  display: block;
+  margin-top: 0.12em;
+  font-size: 0.92em;
+  font-weight: 400;
+}
+
 .bcard p {
   line-height: 1.55;
 }

@@ -9,7 +9,7 @@ const MENTOR = {
   id: 'raushan-kumar',
   name: 'Raushan Kumar',
   role: 'Startup Mentor · Founder, Delhi Angel Network · Startup India, IIT Delhi, IIM & NASSCOM Mentor',
-  stats: '1,500+ Founders Guided · 3,500+ One:One Sessions',
+  stats: '1,500+ Founders Guided · 3,500+ One to One Sessions',
   bio: 'Angel syndication lead and ecosystem mentor across Startup India, IIT Delhi, IIMs, NASSCOM, DTU, and Amity. Advises founders from day-one idea to IPO readiness.',
   photo: 'assets/raushan-speaking.jpg',
   calendlyUrl: 'https://calendly.com/delhiangelnetwork/meeting-with-mr-raushan-kumar-by-delhi-angel-network?hide_event_type_details=1&hide_gdpr_banner=1'
@@ -103,14 +103,14 @@ function renderFocusAreas(containerId) {
     <article class="mc anim-card" style="--stagger:${idx * 75}ms;">
       <div class="mc-top" style="border-bottom:1px solid var(--rule); padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center;">
         <span class="mc-tag" style="position:static;">${area.tag}</span>
-        <span class="mono" style="color:var(--ink-soft); font-size:0.72rem;">ONE:ONE SESSION</span>
+        <span class="mono" style="color:var(--ink-soft); font-size:0.72rem;">ONE TO ONE SESSION</span>
       </div>
       <div class="mc-body">
         <h3>${area.title}</h3>
         <div class="mc-role">With Raushan Kumar</div>
         <p class="mc-bio">${area.desc}</p>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <a class="btn sm" href="book.html?topic=${encodeURIComponent(area.title)}">Book One:One →</a>
+          <a class="btn sm" href="book.html?topic=${encodeURIComponent(area.title)}">Book One to One →</a>
           <a class="btn sm out" href="${area.href || 'services.html'}">Details</a>
         </div>
       </div>
@@ -225,11 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
     '</ol>' +
     '<div class="mf">' +
       '<div class="mph">' +
-        '<img src="assets/about2.jpg" alt="One:One mentorship session" loading="lazy">' +
+        '<img src="assets/about2.jpg" alt="One to One mentorship session" loading="lazy">' +
         '<img src="assets/amity.jpg" alt="Founder workshop" loading="lazy">' +
         '<img src="assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">' +
       '</div>' +
-      '<a class="btn" href="book.html">Book a One:One session →</a>' +
+      '<a class="btn" href="book.html">Book a One to One session →</a>' +
       '<div class="msheet-links">' +
         '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
         '<a href="privacy-policy.html">Privacy Policy</a>' +
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
   dock.innerHTML =
     `<a href="${isHome ? '#top' : 'index.html'}" class="${isHome ? 'on' : ''}" data-dock="home"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.home}</svg>Home</a>` +
     `<a href="mentors.html" class="${loc === 'mentors.html' ? 'on' : ''}" data-dock="mentor"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.mentor}</svg>Mentor</a>` +
-    `<a href="book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>One:One</em></a>` +
+    `<a href="book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>One to One</em></a>` +
     `<a href="services.html" class="${isServicePage ? 'on' : ''}" data-dock="services"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.plan}</svg>Services</a>` +
     `<a href="contact.html" class="${loc === 'contact.html' ? 'on' : ''}" data-dock="contact"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.about}</svg>Contact</a>`;
   document.body.appendChild(dock);
