@@ -126,6 +126,9 @@ function doPost(e) {
     if (data.action === "calendly_scheduled") {
       return handleCalendlyScheduled(data);
     }
+    if (data.action === "contact_submit") {
+      return handleContactSubmit(data);
+    }
 
     return jsonOut({ success: false, error: "Unknown action: " + sanitizeHtml(data.action) });
   } catch (err) {
@@ -321,4 +324,68 @@ function handleCalendlyScheduled(data) {
     ]
   );
   return jsonOut({ success: true, recorded: true });
+}
+
+function handleContactSubmit(data) {
+  var name = String(data.name || "").trim();
+  var email = String(data.email || "").trim();
+  var topic = String(data.topic || "General Support").trim();
+  var message = String(data.message || "").trim();
+
+  if (!name || !email || !message) {
+    throw new Error("Please fill in your name, email, and message.");
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Please enter a valid email address.");
+  }
+
+  var submittedOn = Utilities.formatDate(new Date(), "GMT+5:30", "yyyy-MM-dd HH:mm:ss 'IST'");
+  var inquiryId = "SMC-INQ-" + Math.floor(100000 + Math.random() * 900000);
+
+  appendToSheetSafe(
+    "StartupMentor Contacts",
+    ["Submitted On", "Inquiry ID", "Name", "Email", "Topic", "Message", "Status"],
+    [submittedOn, inquiryId, name, email, topic, message, "New"]
+  );
+
+  var adminEmail = getProp("ADMIN_EMAIL", "contactdelhiangelnetwork@gmail.com");
+  if (adminEmail) {
+    try {
+      MailApp.sendEmail({
+        to: adminEmail,
+        replyTo: email,
+        subject: "[Startup Mentor Club] New Inquiry (" + topic + ") — " + name,
+        htmlBody:
+          "<h3>New Contact Form Inquiry</h3>" +
+          "<p><strong>Inquiry ID:</strong> " + sanitizeHtml(inquiryId) + "</p>" +
+          "<p><strong>Name:</strong> " + sanitizeHtml(name) + "</p>" +
+          "<p><strong>Email:</strong> " + sanitizeHtml(email) + "</p>" +
+          "<p><strong>Topic:</strong> " + sanitizeHtml(topic) + "</p>" +
+          "<p><strong>Message:</strong><br>" + sanitizeHtml(message).replace(/\n/g, "<br>") + "</p>" +
+          "<p><strong>Submitted On:</strong> " + sanitizeHtml(submittedOn) + "</p>"
+      });
+    } catch (mailErr) {
+      Logger.log("Contact admin email error: " + mailErr);
+    }
+  }
+
+  try {
+    MailApp.sendEmail({
+      to: email,
+      replyTo: "Info@startupmentor.club",
+      subject: "We received your message — Startup Mentor Club (" + inquiryId + ")",
+      htmlBody:
+        "<p>Hi " + sanitizeHtml(name) + ",</p>" +
+        "<p>Thank you for contacting <strong>Startup Mentor Club</strong> regarding <strong>" + sanitizeHtml(topic) + "</strong>.</p>" +
+        "<p>Your inquiry ID is <strong>" + sanitizeHtml(inquiryId) + "</strong>. Our team will get back to you within 1 business day.</p>" +
+        "<p>Warm regards,<br><strong>Startup Mentor Club</strong><br>Operated by PUNPUN Services LLP.<br>Info@startupmentor.club</p>"
+    });
+  } catch (userMailErr) {
+    Logger.log("Contact user confirmation email error: " + userMailErr);
+  }
+
+  return jsonOut({
+    success: true,
+    inquiryId: inquiryId
+  });
 }

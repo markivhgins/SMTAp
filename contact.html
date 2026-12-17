@@ -95,11 +95,14 @@
           <div class="cfield">
             <label for="c-topic">Topic / Service</label>
             <select id="c-topic" name="topic">
-              <option value="Pitch Deck">Pitch Deck</option>
-              <option value="Financial Model">Financial Model</option>
-              <option value="Fundraising & Valuation">Fundraising &amp; Valuation</option>
-              <option value="GTM & Growth">GTM &amp; Growth</option>
-              <option value="MVP & Product Strategy">MVP &amp; Product Strategy</option>
+              <option value="Startup Mentorship">Startup Mentorship</option>
+              <option value="Business Advisory">Business Advisory</option>
+              <option value="Startup Registration">Startup Registration</option>
+              <option value="Funding & Investor Readiness">Funding &amp; Investor Readiness</option>
+              <option value="Marketing & Business Growth">Marketing &amp; Business Growth</option>
+              <option value="Technology Solutions">Technology Solutions</option>
+              <option value="Founder Development">Founder Development</option>
+              <option value="Startup Community">Startup Community</option>
               <option value="Event / Incubator Mentorship">Event / Incubator Mentorship</option>
               <option value="General Support">General Support</option>
             </select>
@@ -108,7 +111,8 @@
             <label for="c-msg">Message</label>
             <textarea id="c-msg" name="message" rows="4" required placeholder="Tell us about your startup stage and how we can help..."></textarea>
           </div>
-          <button class="btn" type="submit" style="width:100%;">Send Message to Info@startupmentor.club →</button>
+          <input type="text" name="hp_website" id="c-hp" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; opacity:0;" aria-hidden="true">
+          <button class="btn" id="c-submit" type="submit" style="width:100%;">Send Message →</button>
           <p id="c-status" style="display:none; margin:0; font-size:0.86rem; color:var(--purple); font-weight:600;"></p>
         </form>
       </div>
@@ -156,19 +160,56 @@
 <div class="sbar" id="sbar"><span>One:One with Raushan Kumar · Online or In-Person</span><a class="btn sm white" href="book.html">Book a meeting →</a></div>
 <script src="app.js"></script>
 <script>
-  document.getElementById('contact-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('c-name').value.trim();
-    var email = document.getElementById('c-email').value.trim();
-    var topic = document.getElementById('c-topic').value;
-    var msg = document.getElementById('c-msg').value.trim();
-    var subject = encodeURIComponent('[Startup Mentor Club] ' + topic + ' — ' + name);
-    var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic + '\n\n' + msg);
+  (function () {
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwV0Uh27PqNWefBQmnuMOvmHs_QHV8o5pCd8rKobeEK86NwhpQtyLYWuxYCb0b0kex7/exec';
+    var form = document.getElementById('contact-form');
+    var btn = document.getElementById('c-submit');
     var st = document.getElementById('c-status');
-    st.style.display = 'block';
-    st.textContent = 'Opening your email client to send directly to Info@startupmentor.club...';
-    window.location.href = 'mailto:Info@startupmentor.club?subject=' + subject + '&body=' + body;
-  });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var name = document.getElementById('c-name').value.trim();
+      var email = document.getElementById('c-email').value.trim();
+      var topic = document.getElementById('c-topic').value;
+      var message = document.getElementById('c-msg').value.trim();
+      var hp = document.getElementById('c-hp').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Sending Message...';
+      st.style.display = 'block';
+      st.style.color = 'var(--ink-soft)';
+      st.textContent = 'Submitting your inquiry...';
+
+      try {
+        var res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'contact_submit',
+            name: name,
+            email: email,
+            topic: topic,
+            message: message,
+            hp_website: hp
+          })
+        });
+        var data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error((data && data.error) || 'Submission failed');
+        }
+        form.reset();
+        st.style.color = 'var(--purple)';
+        st.textContent = '✓ Message received! Reference: ' + data.inquiryId + ' — our team will reply within 1 business day.';
+      } catch (err) {
+        st.style.color = '#991B1B';
+        st.textContent = 'Could not submit automatically (' + (err.message || 'network error') + '). Please email Info@startupmentor.club directly.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message →';
+      }
+    });
+  })();
 </script>
 </body>
 </html>
