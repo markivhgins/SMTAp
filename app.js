@@ -232,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '<a class="btn" href="book.html">Book a One to One session →</a>' +
       '<div class="msheet-links">' +
         '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
+        '<a href="tel:+919716382612">+91 97163 82612</a>' +
         '<a href="privacy-policy.html">Privacy Policy</a>' +
         '<a href="about.html#dan">Delhi Angel Network</a>' +
       '</div>' +
