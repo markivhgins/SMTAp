@@ -1,0 +1,26 @@
+RewriteEngine On
+
+# Force HTTPS and non-www canonical domain (startupmentor.club)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.startupmentor\.club$ [NC]
+RewriteRule ^ https://startupmentor.club%{REQUEST_URI} [L,R=301,NE]
+
+# Redirect /index.html to /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://startupmentor.club/ [L,R=301]
+
+# Ensure clean XML and text MIME types
+AddType application/xml .xml
+AddType text/plain .txt
+
+# Browser caching for static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 6 months"
+</IfModule>
