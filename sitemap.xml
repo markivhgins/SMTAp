@@ -1,18 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://startupmentor.club/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
-  <url><loc>https://startupmentor.club/services.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://startupmentor.club/mentors.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://startupmentor.club/book.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
-  <url><loc>https://startupmentor.club/service-startup-mentorship.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-business-advisory.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-startup-registration.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-funding-readiness.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-marketing-growth.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-technology-solutions.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-founder-development.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/service-startup-community.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/about.html</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
-  <url><loc>https://startupmentor.club/contact.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://startupmentor.club/privacy-policy.html</loc><lastmod>2026-12-21</lastmod><priority>0.4</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://startupmentor.club/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>1.0</priority>
+    <video:video>
+      <video:thumbnail_loc>https://startupmentor.club/assets/video/poster1.jpg</video:thumbnail_loc>
+      <video:title>Featured Founder Feedback — Pitch &amp; Mentorship Session</video:title>
+      <video:description>Founder review after a One to One startup mentorship and pitch session with Raushan Kumar at Startup Mentor Club and Delhi Angel Network.</video:description>
+      <video:content_loc>https://startupmentor.club/assets/video/feedback1.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://startupmentor.club/assets/video/poster2.jpg</video:thumbnail_loc>
+      <video:title>Founder Story 02 — Pitch Deck &amp; Unit Economics Clarity</video:title>
+      <video:description>How sharp One to One mentorship feedback helped clarify unit economics and align the seed fundraising ask.</video:description>
+      <video:content_loc>https://startupmentor.club/assets/video/feedback2.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://startupmentor.club/assets/video/poster3.jpg</video:thumbnail_loc>
+      <video:title>Founder Story 03 — In-Person Advisory Experience</video:title>
+      <video:description>Founder feedback from IIT, IIM, NASSCOM and Startup India mentorship ecosystem sessions with Raushan Kumar.</video:description>
+      <video:content_loc>https://startupmentor.club/assets/video/feedback3.mp4</video:content_loc>
+    </video:video>
+  </url>
+  <url><loc>https://startupmentor.club/services.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://startupmentor.club/mentors.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://startupmentor.club/book.html</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://startupmentor.club/service-startup-mentorship.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-business-advisory.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-startup-registration.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-funding-readiness.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-marketing-growth.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-technology-solutions.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-founder-development.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/service-startup-community.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/about.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://startupmentor.club/contact.html</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://startupmentor.club/privacy-policy.html</loc><lastmod>2026-12-22</lastmod><priority>0.4</priority></url>
 </urlset>

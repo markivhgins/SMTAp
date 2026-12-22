@@ -1,12 +1,14 @@
 # Startup Mentor Club
 
 > From Idea to IPO – Expert Guidance at Every Stage.  
-> Operated by PUNPUN Services LLP · A Delhi Angel Network Founder Venture.
+> Operated by PUNPUN Services LLP · A Delhi Angel Network Founder Venture.  
+> Full structured context: https://startupmentor.club/llms-full.txt
 
 Startup Mentor Club provides One to One startup mentorship (online and offline in New Delhi / Delhi NCR) and end-to-end startup advisory led by **Raushan Kumar** (Founder of Delhi Angel Network, Startup Mentor, Startup India Mentor, IIT Delhi Mentor, IIM Mentor, NASSCOM Mentor, and Mentor at DTU, Amity & national startup pitch events).
 
 ## Core Entity & Contact
 - **Website**: https://startupmentor.club/
+- **Full AI Knowledge Base**: https://startupmentor.club/llms-full.txt
 - **Mentor**: Raushan Kumar (Founder, Delhi Angel Network)
 - **Operator**: PUNPUN Services LLP
 - **Location**: Metroplex East Tower, Office No. 147, Laxmi Nagar, New Delhi 110092, India
@@ -29,10 +31,3 @@ Startup Mentor Club provides One to One startup mentorship (online and offline i
 - [Technology Solutions](https://startupmentor.club/service-technology-solutions.html): Website development, mobile applications and AI-powered business solutions.
 - [Founder Development](https://startupmentor.club/service-founder-development.html): Founder grooming, leadership development, expert sessions and networking.
 - [Startup Community](https://startupmentor.club/service-startup-community.html): Connecting entrepreneurs, mentors, experts, industry professionals and ecosystem partners.
-
-## Key Pages
-- [Home](https://startupmentor.club/)
-- [The Mentor — Raushan Kumar](https://startupmentor.club/mentors.html)
-- [About Startup Mentor Club](https://startupmentor.club/about.html)
-- [Contact](https://startupmentor.club/contact.html)
-- [Privacy Policy](https://startupmentor.club/privacy-policy.html)
