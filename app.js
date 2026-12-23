@@ -123,8 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mq = matchMedia('(max-width: 1024px)');
-  const loc = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const isHome = loc === 'index.html' || loc === '' || loc === '/';
+  const loc = (location.pathname.split('/').pop() || `${basePrefix}index.html`).toLowerCase();
+  const isHome = loc === `${basePrefix}index.html` || loc === '' || loc === '/';
+  const basePrefix = location.pathname.includes('/blog/') ? '../' : '';
 
   const topHeader = document.querySelector('header.top');
   const menuBtn = document.getElementById('nav-toggle');
@@ -192,10 +193,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const isServicePage = loc === 'services.html' || loc === 'programme.html' || loc.startsWith('service-');
   const navItems = [
-    { href: 'index.html', label: 'Home', active: isHome },
-    { href: 'mentors.html', label: 'The Mentor', active: loc === 'mentors.html' },
+    { href: basePrefix + `${basePrefix}index.html`, label: 'Home', active: isHome },
+    { href: basePrefix + 'mentors.html', label: 'The Mentor', active: loc === 'mentors.html' },
     {
-      href: 'services.html',
+      href: basePrefix + 'services.html',
       label: 'Services',
       active: isServicePage,
       sub: [
@@ -209,8 +210,8 @@ document.addEventListener('DOMContentLoaded', () => {
         { href: 'service-startup-community.html', label: 'Community' }
       ]
     },
-    { href: 'about.html', label: 'About', active: loc === 'about.html' },
-    { href: 'contact.html', label: 'Contact', active: loc === 'contact.html' }
+    { href: basePrefix + 'about.html', label: 'About', active: loc === 'about.html' },
+    { href: basePrefix + 'contact.html', label: 'Contact', active: loc === 'contact.html' }
   ];
 
   sheet.innerHTML =
@@ -225,17 +226,17 @@ document.addEventListener('DOMContentLoaded', () => {
     '</ol>' +
     '<div class="mf">' +
       '<div class="mph">' +
-        '<img src="assets/about2.jpg" alt="One to One mentorship session" loading="lazy">' +
-        '<img src="assets/amity.jpg" alt="Founder workshop" loading="lazy">' +
-        '<img src="assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">' +
+        '<img src="${basePrefix}assets/about2.jpg" alt="One to One mentorship session" loading="lazy">' +
+        '<img src="${basePrefix}assets/amity.jpg" alt="Founder workshop" loading="lazy">' +
+        '<img src="${basePrefix}assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">' +
       '</div>' +
-      '<a class="btn" href="book.html">Book a One to One session →</a>' +
+      '<a class="btn" href="${basePrefix}book.html">Book a One to One session →</a>' +
       '<div class="msheet-links">' +
         '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
         '<a href="tel:+919716382612">+91 97163 82612</a>' +
-        '<a href="blogs.html">Blogs</a>' +
-        '<a href="privacy-policy.html">Privacy Policy</a>' +
-        '<a href="about.html#dan">Delhi Angel Network</a>' +
+        '<a href="${basePrefix}blogs.html">Blogs</a>' +
+        '<a href="${basePrefix}privacy-policy.html">Privacy Policy</a>' +
+        '<a href="${basePrefix}about.html#dan">Delhi Angel Network</a>' +
       '</div>' +
       '<p class="ma">Startup Mentor Club · Operated by PUNPUN Services LLP</p>' +
     '</div>';
@@ -274,11 +275,11 @@ document.addEventListener('DOMContentLoaded', () => {
   dock.className = 'mdock';
   dock.setAttribute('aria-label', 'Quick actions');
   dock.innerHTML =
-    `<a href="${isHome ? '#top' : 'index.html'}" class="${isHome ? 'on' : ''}" data-dock="home"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.home}</svg>Home</a>` +
-    `<a href="mentors.html" class="${loc === 'mentors.html' ? 'on' : ''}" data-dock="mentor"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.mentor}</svg>Mentor</a>` +
-    `<a href="book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>One to One</em></a>` +
-    `<a href="services.html" class="${isServicePage ? 'on' : ''}" data-dock="services"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.plan}</svg>Services</a>` +
-    `<a href="contact.html" class="${loc === 'contact.html' ? 'on' : ''}" data-dock="contact"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.about}</svg>Contact</a>`;
+    `<a href="${isHome ? '#top' : `${basePrefix}index.html`}" class="${isHome ? 'on' : ''}" data-dock="home"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.home}</svg>Home</a>` +
+    `<a href="${basePrefix}mentors.html" class="${loc === 'mentors.html' ? 'on' : ''}" data-dock="mentor"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.mentor}</svg>Mentor</a>` +
+    `<a href="${basePrefix}book.html" class="go${loc === 'book.html' ? ' on' : ''}" data-dock="book"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.book}</svg></span><em>One to One</em></a>` +
+    `<a href="${basePrefix}services.html" class="${isServicePage ? 'on' : ''}" data-dock="services"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.plan}</svg>Services</a>` +
+    `<a href="${basePrefix}contact.html" class="${loc === 'contact.html' ? 'on' : ''}" data-dock="contact"><svg viewBox="0 0 24 24" aria-hidden="true">${dockIcons.about}</svg>Contact</a>`;
   document.body.appendChild(dock);
 
   dock.addEventListener('click', (e) => {
