@@ -3509,14 +3509,26 @@ main > .page-hero:first-child {
   .blog-layout {
     grid-template-columns: 1fr;
   }
+  .article-body-content {
+    order: 1;
+  }
   .blog-sidebar {
     position: static;
+    order: 2;
   }
 }
 
 @media (max-width: 640px) {
   .blog-grid {
     grid-template-columns: 1fr;
+  }
+  .blog-details-hero {
+    padding: 5.8rem 0 2.6rem;
+  }
+  .detail-image-wrapper {
+    margin: -1.35rem auto 1.8rem;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 var(--purple);
   }
   .author-bio-card {
     flex-direction: column;

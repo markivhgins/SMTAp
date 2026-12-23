@@ -123,9 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mq = matchMedia('(max-width: 1024px)');
-  const loc = (location.pathname.split('/').pop() || `${basePrefix}index.html`).toLowerCase();
-  const isHome = loc === `${basePrefix}index.html` || loc === '' || loc === '/';
   const basePrefix = location.pathname.includes('/blog/') ? '../' : '';
+  const loc = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const isHome = !basePrefix && (loc === 'index.html' || loc === '' || loc === '/');
 
   const topHeader = document.querySelector('header.top');
   const menuBtn = document.getElementById('nav-toggle');
@@ -193,29 +193,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const isServicePage = loc === 'services.html' || loc === 'programme.html' || loc.startsWith('service-');
   const navItems = [
-    { href: basePrefix + `${basePrefix}index.html`, label: 'Home', active: isHome },
-    { href: basePrefix + 'mentors.html', label: 'The Mentor', active: loc === 'mentors.html' },
+    { href: `${basePrefix}index.html`, label: 'Home', active: isHome },
+    { href: `${basePrefix}mentors.html`, label: 'The Mentor', active: loc === 'mentors.html' },
     {
-      href: basePrefix + 'services.html',
+      href: `${basePrefix}services.html`,
       label: 'Services',
       active: isServicePage,
       sub: [
-        { href: 'service-startup-mentorship.html', label: 'Startup Mentorship' },
-        { href: 'service-business-advisory.html', label: 'Business Advisory' },
-        { href: 'service-startup-registration.html', label: 'Startup Registration' },
-        { href: 'service-funding-readiness.html', label: 'Funding & Investor' },
-        { href: 'service-marketing-growth.html', label: 'Marketing & Growth' },
-        { href: 'service-technology-solutions.html', label: 'Tech & AI' },
-        { href: 'service-founder-development.html', label: 'Founder Dev' },
-        { href: 'service-startup-community.html', label: 'Community' }
+        { href: `${basePrefix}service-startup-mentorship.html`, label: 'Startup Mentorship' },
+        { href: `${basePrefix}service-business-advisory.html`, label: 'Business Advisory' },
+        { href: `${basePrefix}service-startup-registration.html`, label: 'Startup Registration' },
+        { href: `${basePrefix}service-funding-readiness.html`, label: 'Funding & Investor' },
+        { href: `${basePrefix}service-marketing-growth.html`, label: 'Marketing & Growth' },
+        { href: `${basePrefix}service-technology-solutions.html`, label: 'Tech & AI' },
+        { href: `${basePrefix}service-founder-development.html`, label: 'Founder Dev' },
+        { href: `${basePrefix}service-startup-community.html`, label: 'Community' }
       ]
     },
-    { href: basePrefix + 'about.html', label: 'About', active: loc === 'about.html' },
-    { href: basePrefix + 'contact.html', label: 'Contact', active: loc === 'contact.html' }
+    { href: `${basePrefix}about.html`, label: 'About', active: loc === 'about.html' },
+    { href: `${basePrefix}contact.html`, label: 'Contact', active: loc === 'contact.html' }
   ];
 
   sheet.innerHTML =
-    '<ol>' +
+    `<ol>` +
       navItems.map(item =>
         `<li><a href="${item.href}"${item.active ? ' aria-current="page"' : ''}>${item.label}</a>${
           item.sub
@@ -223,23 +223,23 @@ document.addEventListener('DOMContentLoaded', () => {
             : ''
         }</li>`
       ).join('') +
-    '</ol>' +
-    '<div class="mf">' +
-      '<div class="mph">' +
-        '<img src="${basePrefix}assets/about2.jpg" alt="One to One mentorship session" loading="lazy">' +
-        '<img src="${basePrefix}assets/amity.jpg" alt="Founder workshop" loading="lazy">' +
-        '<img src="${basePrefix}assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">' +
-      '</div>' +
-      '<a class="btn" href="${basePrefix}book.html">Book a One to One session →</a>' +
-      '<div class="msheet-links">' +
-        '<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>' +
-        '<a href="tel:+919716382612">+91 97163 82612</a>' +
-        '<a href="${basePrefix}blogs.html">Blogs</a>' +
-        '<a href="${basePrefix}privacy-policy.html">Privacy Policy</a>' +
-        '<a href="${basePrefix}about.html#dan">Delhi Angel Network</a>' +
-      '</div>' +
-      '<p class="ma">Startup Mentor Club · Operated by PUNPUN Services LLP</p>' +
-    '</div>';
+    `</ol>` +
+    `<div class="mf">` +
+      `<div class="mph">` +
+        `<img src="${basePrefix}assets/about2.jpg" alt="One to One mentorship session" loading="lazy">` +
+        `<img src="${basePrefix}assets/amity.jpg" alt="Founder workshop" loading="lazy">` +
+        `<img src="${basePrefix}assets/dtu.jpg" alt="Delhi startup pitch room" loading="lazy">` +
+      `</div>` +
+      `<a class="btn" href="${basePrefix}book.html">Book a One to One session →</a>` +
+      `<div class="msheet-links">` +
+        `<a href="mailto:Info@startupmentor.club">Info@startupmentor.club</a>` +
+        `<a href="tel:+919716382612">+91 97163 82612</a>` +
+        `<a href="${basePrefix}blogs.html">Blogs</a>` +
+        `<a href="${basePrefix}privacy-policy.html">Privacy Policy</a>` +
+        `<a href="${basePrefix}about.html#dan">Delhi Angel Network</a>` +
+      `</div>` +
+      `<p class="ma">Startup Mentor Club · Operated by PUNPUN Services LLP</p>` +
+    `</div>`;
 
   document.body.appendChild(sheet);
 
@@ -362,8 +362,15 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
-    allReveals.forEach(el => io.observe(el));
+    }, { threshold: 0.02, rootMargin: '0px 0px 40px 0px' });
+    allReveals.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.98) {
+        el.classList.add('in');
+      } else {
+        io.observe(el);
+      }
+    });
   } else {
     allReveals.forEach(el => el.classList.add('in'));
   }
