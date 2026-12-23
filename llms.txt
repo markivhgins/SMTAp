@@ -34,6 +34,6 @@ Startup Mentor Club provides One to One startup mentorship (online and offline i
 
 ## Founder Guides & Blogs
 - [All Blogs](https://startupmentor.club/blogs.html)
-- [How to Start a Startup in India (2027 Guide)](https://startupmentor.club/how-to-start-a-startup-in-india.html)
-- [How to Raise Funding for Your Startup in India](https://startupmentor.club/how-to-raise-funding-for-your-startup-in-india.html)
-- [Raushan Kumar: Entrepreneur, Startup Mentor & Founder of Delhi Angel Network](https://startupmentor.club/raushan-kumar-entrepreneur-startup-mentor.html)
+- [How to Start a Startup in India (2027 Guide)](https://startupmentor.club/blog/how-to-start-a-startup-in-india.html)
+- [How to Raise Funding for Your Startup in India](https://startupmentor.club/blog/how-to-raise-funding-for-your-startup-in-india.html)
+- [Raushan Kumar: Entrepreneur, Startup Mentor & Founder of Delhi Angel Network](https://startupmentor.club/blog/raushan-kumar-entrepreneur-startup-mentor.html)
